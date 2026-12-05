@@ -3,1083 +3,2592 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نظام إدارة الصيدلية الذكي</title>
-    
-    <!-- أيقونة تبويب المتصفح (Favicon) -->
-
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-
-    <!-- أيقونة أجهزة أبل (iPhone / iPad) -->
-
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-    <!-- ربط ملف الـ Manifest -->
-
-    <link rel="manifest" href="manifest.json">
-
-    <!-- PWA Manifest for Web App Installation -->
-    <link rel="manifest" href='data:application/manifest+json,{"name":"نظام الصيدلية الذكي","short_name":"الصيدلية","start_url":".","display":"standalone","background_color":"#f4f6f9","theme_color":"#0d6efd","icons":[{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}'>
-
-    <!-- Bootstrap 5 RTL -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <!-- Google Fonts (Cairo) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- SheetJS Excel Library -->
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-    <!-- HTML5 QR Code Scanner Library for Camera Barcode -->
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-
+    <title>صيدلية التوت</title>
     <style>
-        body { font-family: 'Cairo', sans-serif; background-color: #f4f6f9; color: #333; }
-        .navbar { background: linear-gradient(135deg, #0d6efd, #0a58ca); }
-        .card { border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); }
-        .bg-safe { background-color: #d1e7dd; color: #0f5132; }
-        .bg-warning-custom { background-color: #fff3cd; color: #664d03; }
-        .bg-expired { background-color: #f8d7da; color: #842029; }
-        .spinner-overlay {
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(255, 255, 255, 0.85);
-            display: flex; justify-content: center; align-items: center; z-index: 9999;
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Tajawal', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
         }
-        .table th, .table td { white-space: nowrap; }
-        #reader { width: 100%; border-radius: 8px; overflow: hidden; }
+        
+        body { 
+            background: #f8fafc;
+            color: #1e293b; 
+            padding: 12px; 
+            padding-bottom: 12px; 
+            direction: rtl; 
+            width: 100%; 
+            margin: 0; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px 16px; 
+            background: #ffffff; 
+            border-radius: 14px; 
+            margin-bottom: 10px; 
+            border: 1px solid #e2e8f0; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        .header h1 { 
+            color: #0f172a;
+            font-size: 17px; 
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 2px; 
+        }
+        .header p { 
+            color: #64748b; 
+            font-size: 11px; 
+            font-weight: 500;
+        }
+        .header-logo {
+            max-height: 65px;
+            max-width: 220px;
+            object-fit: contain;
+            display: block;
+        }
+        .cart-icon-btn { 
+            background: #0f172a; 
+            color: white; 
+            border: none; 
+            padding: 8px 12px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            font-size: 13px; 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        .cart-icon-btn:active { transform: scale(0.96); }
+        .cart-badge { 
+            background: #ef4444; 
+            color: white; 
+            border-radius: 20px; 
+            padding: 1px 6px; 
+            font-size: 10px; 
+            font-weight: 700;
+        }
+
+        .search-container { 
+            margin-bottom: 10px; 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+        }
+        .search-input { 
+            width: 100%; 
+            padding: 11px 16px; 
+            padding-left: 40px; 
+            border-radius: 12px; 
+            border: 1px solid #cbd5e1; 
+            background: #ffffff; 
+            color: #0f172a; 
+            font-size: 13px; 
+            outline: none; 
+            transition: all 0.2s ease; 
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+        .search-input::placeholder { color: #94a3b8; }
+        .search-input:focus { 
+            border-color: #0f172a; 
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+        }
+        .clear-search-btn { 
+            position: absolute; 
+            left: 12px; 
+            color: #94a3b8; 
+            font-size: 14px; 
+            cursor: pointer; 
+            display: none; 
+            user-select: none; 
+            transition: color 0.2s; 
+            padding: 4px;
+        }
+        .clear-search-btn:hover { color: #0f172a; }
+
+        .categories-bar { 
+            display: flex; 
+            gap: 8px; 
+            overflow-x: auto; 
+            padding-bottom: 6px; 
+            margin-bottom: 0px; 
+            scrollbar-width: none; 
+            user-select: none;
+        }
+        .categories-bar::-webkit-scrollbar { display: none; }
+        .category-tab { 
+            background: #ffffff; 
+            color: #475569; 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 600;
+            cursor: pointer; 
+            border: 1px solid #e2e8f0; 
+            white-space: nowrap; 
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .category-tab:hover {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+        }
+        .category-tab.active { 
+            background: #0f172a; 
+            color: #fff; 
+            border-color: #0f172a; 
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+        }
+
+        /* تنسيقات شريط الماركات العالمية */
+        .brands-showcase-bar {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 16px;
+            margin: 0 0 25px 0;
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            scrollbar-width: none;
+            align-items: center;
+            user-select: none;
+        }
+        .brands-showcase-bar::-webkit-scrollbar { display: none; }
+        .brand-chip {
+            flex: 0 0 auto;
+            background: #f1f5f9;
+            border: 2px solid #94a3b8;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .brand-chip:hover {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            transform: translateY(-2px);
+        }
+
+        /* تنسيقات الفهرس الأبجدي */
+        .alphabet-bar {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 8px 0;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+            user-select: none;
+        }
+        .alphabet-bar::-webkit-scrollbar { display: none; }
+        .alphabet-chip {
+            flex: 0 0 auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .alphabet-chip:hover, .alphabet-chip.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+
+        /* تنسيقات البانر الترويجي */
+        .promo-banner-wrapper {
+            width: 100%;
+            height: 150px;
+            margin-bottom: 25px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+        @media (min-width: 768px) {
+            .promo-banner-wrapper {
+                height: 338px;
+            }
+        }
+        .promo-banner-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* تنسيقات السلايد شو */
+        .slideshow-wrapper {
+            position: relative;
+            width: 100%;
+            height: 240px; 
+            margin-bottom: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+        }
+        @media (min-width: 768px) {
+            .slideshow-wrapper {
+                height: 480px;
+            }
+        }
+        .slideshow-container {
+            display: flex;
+            transition: transform 0.4s ease-in-out;
+            width: 100%;
+            height: 100%;
+        }
+        .slide-item {
+            min-width: 100%;
+            height: 100%;
+            box-sizing: border-box;
+            position: relative;
+            cursor: pointer;
+            background: #0f172a;
+        }
+        .slide-img-box {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .slide-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slideshow-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            font-weight: bold;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .slideshow-nav.prev { right: 8px; }
+        .slideshow-nav.next { left: 8px; }
+        .slideshow-dots {
+            position: absolute;
+            bottom: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+        .dot {
+            width: 7px;
+            height: 7px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .dot.active {
+            background: #fff;
+            width: 16px;
+            border-radius: 10px;
+        }
+
+        #productsGrid { 
+            display: block; 
+        }
+        
+        .products-grid-view {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .products-grid-view {
+                grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+                gap: 16px;
+            }
+        }
+        
+        .product-card { 
+            background: #ffffff; 
+            border-radius: 12px; 
+            padding: 8px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            border: 1px solid #e2e8f0; 
+            cursor: pointer; 
+            position: relative; 
+            transition: all 0.25s ease;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        .img-box { 
+            width: 100%; 
+            height: 120px; 
+            border-radius: 8px; 
+            background: #f8fafc; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 30px; 
+            overflow: hidden; 
+            margin-bottom: 8px; 
+            position: relative;
+            border: 1px solid #f1f5f9;
+        }
+        @media (min-width: 768px) {
+            .img-box {
+                height: 160px;
+            }
+        }
+        .img-box img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 8px; 
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover .img-box img {
+            transform: scale(1.05);
+        }
+
+        .product-details { 
+            flex: 1; 
+            margin-bottom: 6px; 
+            display: flex;
+            flex-direction: column;
+        }
+        .brand-tag { 
+            font-size: 10px; 
+            background: #e0f2fe; 
+            color: #0369a1; 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            display: inline-block; 
+            margin-bottom: 3px; 
+            font-weight: 700;
+            width: fit-content;
+            border: 1px solid #bae6fd;
+        }
+        .product-title { 
+            font-size: 12px; 
+            color: #1e293b; 
+            font-weight: 600; 
+            line-height: 1.3; 
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 32px;
+        }
+        .product-price { 
+            font-size: 13px; 
+            color: #0f172a; 
+            font-weight: 800; 
+            margin-top: 4px; 
+        }
+
+        .qty-controls { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 4px; 
+            background: #f8fafc; 
+            padding: 3px; 
+            border-radius: 8px; 
+            border: 1px solid #e2e8f0; 
+        }
+        .btn-qty { 
+            height: 28px; 
+            border-radius: 6px; 
+            border: none; 
+            font-weight: 600; 
+            font-size: 13px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.2s ease;
+        }
+        .btn-qty:active { transform: scale(0.93); }
+        .btn-plus { 
+            background: #0f172a; 
+            color: white; 
+            width: 100%; 
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+            font-size: 11px;
+        }
+        .btn-plus:hover { background: #1e293b; }
+        .btn-minus { 
+            background: #ef4444; 
+            color: white; 
+            width: 28px;
+            box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+        }
+        .qty-number { 
+            font-size: 12px; 
+            font-weight: 700; 
+            min-width: 18px; 
+            text-align: center; 
+            color: #0f172a; 
+        }
+
+        .page { 
+            display: flex; 
+            flex-direction: column;
+            flex: 1;
+        }
+        .hidden { display: none !important; }
+        
+        .detail-card { 
+            background: #ffffff; 
+            border-radius: 16px; 
+            padding: 16px; 
+            border: 1px solid #e2e8f0; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .detail-img-box { 
+            width: 100%; 
+            height: 280px; 
+            border-radius: 12px; 
+            background: #f8fafc; 
+            display: flex; 
+            align-items: center; 
+            overflow-x: auto; 
+            scroll-snap-type: x mandatory; 
+            -webkit-overflow-scrolling: touch; 
+            scrollbar-width: none; 
+            scroll-behavior: smooth; 
+            border: 1px solid #e2e8f0;
+        }
+        @media (min-width: 768px) {
+            .detail-img-box {
+                height: 460px;
+            }
+        }
+        .detail-img-box::-webkit-scrollbar { display: none; }
+        .detail-img-box img { 
+            flex: 0 0 100%; 
+            min-width: 100%; 
+            max-width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+            border-radius: 12px; 
+            scroll-snap-align: start; 
+            padding: 10px;
+        }
+        
+        .slider-btn { 
+            position: absolute; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: rgba(255, 255, 255, 0.9); 
+            color: #0f172a; 
+            border: 1px solid #cbd5e1; 
+            width: 36px; 
+            height: 36px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            font-size: 16px; 
+            font-weight: bold; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 1001; 
+            user-select: none; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .slider-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+        .slider-btn.prev { right: 10px; }
+        .slider-btn.next { left: 10px; }
+
+        .img-indicator { 
+            position: absolute; 
+            bottom: 10px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: rgba(15, 23, 42, 0.8); 
+            color: #ffffff; 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 11px; 
+            pointer-events: none; 
+            font-weight: 500; 
+        }
+
+        .detail-desc-box { 
+            background: #f8fafc; 
+            padding: 14px; 
+            border-radius: 10px; 
+            border: 1px solid #e2e8f0; 
+            margin: 14px 0; 
+            color: #334155; 
+            font-size: 13px; 
+            line-height: 1.6; 
+        }
+        .detail-desc-box h3 { color: #0f172a; font-size: 14px; margin-bottom: 6px; font-weight: 700; }
+        .detail-desc-box p { white-space: pre-line; color: #64748b; }
+
+        /* تثبيت رأس الصفحات وأزرار الرجوع بشكل دائم في الأعلى (Sticky) */
+        .cart-header { 
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 1000;
+            margin: -12px -12px 16px -12px;
+            padding: 12px 16px;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 1px solid #e2e8f0; 
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+        .cart-header h2 { font-size: 18px; font-weight: 800; color: #0f172a; }
+        .btn-back { 
+            background: #800000; 
+            color: #ffffff; 
+            border: 1px solid #600000; 
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 12px; 
+            font-weight: 700; 
+            transition: all 0.2s ease; 
+        }
+        .btn-back:hover { background: #600000; }
+
+        .cart-item { 
+            background: #ffffff; 
+            border-radius: 12px; 
+            padding: 12px; 
+            margin-bottom: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border: 1px solid #e2e8f0; 
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+        .cart-item-title { font-size: 13px; color: #1e293b; font-weight: 700; }
+        .cart-item-price { font-size: 12px; color: #64748b; margin-top: 3px; font-weight: 600; }
+
+        .form-group { margin-top: 14px; }
+        .form-label { display: block; font-size: 12px; color: #475569; margin-bottom: 5px; font-weight: 600; }
+        .form-input { 
+            width: 100%; 
+            padding: 11px 14px; 
+            border-radius: 10px; 
+            border: 1px solid #cbd5e1; 
+            background: #ffffff; 
+            color: #0f172a; 
+            font-size: 13px; 
+            margin-bottom: 10px; 
+            outline: none; 
+            transition: all 0.2s ease;
+        }
+        .form-input:focus { border-color: #0f172a; box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1); }
+        
+        .total-box { 
+            background: #ffffff; 
+            padding: 14px 16px; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            margin-top: 14px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border: 1px solid #cbd5e1; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+        .delivery-note { 
+            font-size: 11px; 
+            color: #64748b; 
+            text-align: center; 
+            margin-top: 6px; 
+            padding: 8px; 
+            background: #f1f5f9; 
+            border-radius: 8px; 
+            border: 1px dashed #cbd5e1; 
+            font-weight: 500;
+        }
+        
+        .btn-send-wa { 
+            width: 100%; 
+            padding: 14px; 
+            background: #16a34a; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            cursor: pointer; 
+            margin-top: 16px; 
+            box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-send-wa:hover { background: #15803d; }
+        .btn-send-wa:active { transform: scale(0.98); }
+
+        .footer { 
+            width: 100%; 
+            background: #ffffff; 
+            text-align: center; 
+            padding: 10px 0; 
+            color: #64748b; 
+            font-size: 10px; 
+            border-top: 1px solid #e2e8f0; 
+            direction: ltr; 
+            letter-spacing: 0.5px;
+            font-weight: 500;
+            margin-top: auto;
+            border-radius: 10px;
+        }
+
+        .variant-group-box { margin: 12px 0; }
+        .variant-group-label { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 8px; display: block; }
+        .variant-group-label span { color: #0369a1; font-weight: 800; }
+        .variant-pills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+        .variant-pill {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid #cbd5e1;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .variant-pill:hover:not(.out-of-stock) { border-color: #0f172a; background: #f1f5f9; }
+        .variant-pill.selected {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
+        }
+        .variant-pill.out-of-stock {
+            background: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+            text-decoration: line-through;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .cart-item-variant {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* نافذة التنبيه المخصصة (بدون رابط المتصفح) */
+        .custom-dialog-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000000;
+        }
+        .custom-dialog-overlay.active {
+            display: flex;
+        }
+        .custom-dialog-box {
+            background: #ffffff;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 370px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.25);
+            text-align: center;
+            animation: storeDialogPopIn 0.18s ease-out;
+        }
+        @keyframes storeDialogPopIn {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .custom-dialog-msg {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.65;
+            margin-bottom: 18px;
+            color: #0f172a;
+            word-break: break-word;
+        }
+        .custom-dialog-actions {
+            display: flex;
+            justify-content: center;
+        }
+        .custom-dialog-btn {
+            width: 100%;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            background: #0f172a;
+            color: #ffffff;
+            transition: background 0.2s;
+        }
+        .custom-dialog-btn:hover {
+            background: #1e293b;
+        }
     </style>
 </head>
 <body>
 
-    <!-- شاشة التحميل -->
-    <div id="loadingSpinner" class="spinner-overlay d-none">
-        <div class="text-center">
-            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
-            <div class="mt-2 fw-bold text-primary" id="spinnerText">جار الاتصال بالسيرفر...</div>
-        </div>
-    </div>
-
-    <!-- شاشة تسجيل الدخول -->
-    <div id="loginSection" class="container d-flex justify-content-center align-items-center vh-100">
-        <div class="card p-4 shadow-lg" style="width: 100%; max-width: 450px;">
-            <div class="text-center mb-3">
-                <i class="fa-solid fa-prescription-bottle-medical text-primary display-4 mb-2"></i>
-                <h4 class="fw-bold">نظام الصيدلية الذكي</h4>
-                <p class="text-muted small">سجل الدخول للوصول إلى لوحة التحكم</p>
-            </div>
-
-            <div id="loginAlert" class="alert alert-danger d-none"></div>
-
-            <form id="loginForm" onsubmit="handleLogin(event)">
-                <div class="mb-3">
-                    <label class="form-label fw-bold">معرف الصيدلية (ID)</label>
-                    <input type="text" id="pharmacyId" class="form-control" placeholder="User Name" required>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label fw-bold">كلمة المرور</label>
-                    <input type="password" id="password" class="form-control" placeholder="Password" required>
-                </div>
-                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold mb-2">
-                    دخول إلى النظام <i class="fa-solid fa-right-to-bracket ms-1"></i>
+<div id="shopPage" class="page">
+    
+    <div style="position: sticky; top: 0; background: #f8fafc; z-index: 1000; padding-top: 2px; margin: -12px -12px 10px -12px; padding-left: 12px; padding-right: 12px;">
+        <div class="header">
+            <div id="storeHeaderIdentityContainer" style="flex: 1; min-width: 0; margin-left: 12px;"></div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+                <button onclick="toggleSearchBox()" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: all 0.2s;" title="بحث">🔍</button>
+                <button class="cart-icon-btn" onclick="openCartPage()">
+                    🛒 السلة <span class="cart-badge" id="cartBadgeCount">0</span>
                 </button>
-                <a href="https://wa.me/9647803342472" target="_blank" class="btn btn-outline-success w-100 py-2 fw-bold">
-                    راسل الدعم <i class="fa-brands fa-whatsapp ms-1"></i>
-                </a>
-            </form>
+            </div>
+        </div>
+
+        <div id="searchContainerBox" class="search-container hidden">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن منتج أو ماركة..." oninput="onSearchInput()">
+            <span id="clearSearchBtn" class="clear-search-btn" onclick="clearSearch()">✕</span>
+        </div>
+
+        <div class="categories-bar" id="categoriesBar"></div>
+
+        <!-- شريط التصفية والعودة للرئيسية المثبت بالكامل في الأعلى -->
+        <div id="activeFilterBanner" class="hidden" style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 10px 16px; border-radius: 12px; margin-top: 8px; margin-bottom: 8px; border: 1px solid #cbd5e1; box-shadow: 0 4px 10px rgba(0,0,0,0.06);">
+            <span id="activeFilterText" style="font-weight: 800; color: #0f172a; font-size: 14px;"></span>
+            <button onclick="resetToHome()" style="background: #ef4444; color: white; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;">✕ العودة للرئيسية</button>
         </div>
     </div>
 
-    <!-- شاشة اللوحة الرئيسية -->
-    <div id="mainDashboard" class="d-none">
-        <nav class="navbar navbar-expand-lg navbar-dark mb-4 shadow-sm">
-            <div class="container">
-                <a class="navbar-brand fw-bold" href="#">
-                    <i class="fa-solid fa-clinic-medical me-2"></i> صيدلية: <span id="displayPharmacyName">-</span>
-                </a>
-                
-                <div class="d-flex align-items-center gap-2">
-                    <!-- مؤشرات الحالة (أونلاين / أوفلاين والمزامنة) -->
-                    <span id="netStatusBadge" class="badge bg-success rounded-pill px-3 py-2 fw-bold">
-                        <i class="fa-solid fa-wifi me-1"></i> متصل
-                    </span>
-                    <span id="syncStatusBadge" class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold d-none">
-                        <i class="fa-solid fa-rotate fa-spin me-1"></i> مزامنة (<span id="syncPendingCount">0</span>)
-                    </span>
-
-                    <a href="https://wa.me/9647803342472" target="_blank" class="btn btn-success btn-sm rounded-pill px-3 fw-bold">
-                        راسل الدعم <i class="fa-brands fa-whatsapp ms-1"></i>
-                    </a>
-                    <button class="btn btn-outline-light btn-sm rounded-pill" onclick="handleLogout()">
-                        تسجيل خروج <i class="fa-solid fa-arrow-right-from-bracket ms-1"></i>
-                    </button>
-                </div>
-            </div>
-        </nav>
-
-        <div class="container mb-5">
-            <ul class="nav nav-pills mb-4" role="tablist">
-                <li class="nav-item">
-                    <button class="nav-link active fw-bold" id="tab-inventory" data-bs-toggle="pill" data-bs-target="#content-inventory">
-                        <i class="fa-solid fa-boxes-stacked me-1"></i> إدارة المخزون
-                    </button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link fw-bold" id="tab-logs" data-bs-toggle="pill" data-bs-target="#content-logs" onclick="loadLogs()">
-                        <i class="fa-solid fa-clock-rotate-left me-1"></i> سجل العمليات
-                    </button>
-                </li>
-            </ul>
-
-            <div class="tab-content">
-                <!-- تبويب المخزون -->
-                <div class="tab-pane fade show active" id="content-inventory">
-                    
-                    <!-- إحصائيات -->
-                    <div class="row g-3 mb-4">
-                        <div class="col-md-3">
-                            <div class="card p-3 bg-white">
-                                <h6 class="text-muted mb-1">إجمالي الأدوية</h6>
-                                <h3 class="mb-0 fw-bold" id="statTotal">0</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card p-3 bg-safe">
-                                <h6 class="mb-1">الأدوية الصالحة</h6>
-                                <h3 class="mb-0 fw-bold" id="statSafe">0</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card p-3 bg-warning-custom">
-                                <h6 class="mb-1">تنتهي قريباً (أقل من 90 يوم)</h6>
-                                <h3 class="mb-0 fw-bold" id="statWarning">0</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <div class="card p-3 bg-expired">
-                                <h6 class="mb-1">منتهية الصلاحية</h6>
-                                <h3 class="mb-0 fw-bold" id="statExpired">0</h3>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- التحكم -->
-                    <div class="card p-3 mb-4">
-                        <div class="row g-3 align-items-center">
-                            <div class="col-md-4">
-                                <div class="input-group">
-                                    <input type="text" id="searchInput" class="form-control" placeholder="بحث باسم الدواء، الوجبة، أو الباركود..." oninput="filterTable()">
-                                    <button class="btn btn-outline-dark" type="button" onclick="startCameraScanner()" title="مسح باستخدام كاميرا الهاتف/الويبكم">
-                                        <i class="fa-solid fa-barcode"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <select id="statusFilter" class="form-select" onchange="filterTable()">
-                                    <option value="all">جميع الحالات</option>
-                                    <option value="safe">صالحة</option>
-                                    <option value="warning">قريبة الانتهاء</option>
-                                    <option value="expired">منتهية</option>
-                                </select>
-                            </div>
-                            <div class="col-md-5 text-md-end">
-                                <button class="btn btn-primary me-1" onclick="openAddModal()"><i class="fa-solid fa-plus"></i> إضافة دواء</button>
-                                <label class="btn btn-success me-1 mb-0">
-                                    <i class="fa-solid fa-file-excel"></i> استيراد Excel
-                                    <input type="file" id="excelFile" accept=".xlsx, .xls" class="d-none" onchange="importExcel(event)">
-                                </label>
-                                <button class="btn btn-outline-secondary" onclick="exportToExcel()"><i class="fa-solid fa-download"></i> تصدير</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- جدول البيانات -->
-                    <div class="card p-3">
-                        <div class="table-responsive">
-                            <table class="table table-hover align-middle mb-0">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>#</th>
-                                        <th>الباركود</th>
-                                        <th>اسم الدواء</th>
-                                        <th>السعر</th>
-                                        <th>الوجبة (Batch)</th>
-                                        <th>تاريخ الانتهاء</th>
-                                        <th>الحالة</th>
-                                        <th class="text-center">إجراءات</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="medicineTableBody"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- تبويب السجل -->
-                <div class="tab-pane fade" id="content-logs">
-                    <div class="card p-3">
-                        <h5 class="fw-bold mb-3">سجل العمليات</h5>
-                        <div class="table-responsive">
-                            <table class="table table-striped align-middle">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>التاريخ والوقت</th>
-                                        <th>المستخدم</th>
-                                        <th>العملية</th>
-                                        <th>التفاصيل</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="logsTableBody"></tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <!-- السلايد شو العلوي -->
+    <div id="mainSlideshowWrapper" class="slideshow-wrapper hidden" onmouseenter="pauseSlideshow()" onmouseleave="resumeSlideshow()">
+        <div class="slideshow-container" id="slideshowContainer"></div>
+        <button class="slideshow-nav prev" onclick="moveSlide(-1)">❯</button>
+        <button class="slideshow-nav next" onclick="moveSlide(1)">❮</button>
+        <div class="slideshow-dots" id="slideshowDots"></div>
     </div>
 
-    <!-- النافذة المنبثقة للإضافة والتعديل -->
-    <div class="modal fade" id="medicineModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold" id="modalTitle">إضافة دواء</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <form id="medicineForm" onsubmit="event.preventDefault(); saveMedicine();">
-                        <input type="hidden" id="editRowId">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">الباركود (Barcode)</label>
-                            <div class="input-group">
-                                <input type="text" id="medBarcode" class="form-control" placeholder="امسح الباركود أو اكتبه هنا">
-                                <button class="btn btn-outline-secondary" type="button" onclick="startCameraScanner('medBarcode')">
-                                    <i class="fa-solid fa-camera"></i>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">اسم الدواء *</label>
-                            <input type="text" id="medName" class="form-control" required placeholder="مثال: Paracetamol">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">رقم الوجبة</label>
-                            <input type="text" id="medBatch" class="form-control">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">تاريخ الانتهاء *</label>
-                            <input type="date" id="medExpDate" class="form-control" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">السعر</label>
-                            <input type="text" id="medPrice" class="form-control" placeholder="مثال: 5000">
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-                    <button type="button" class="btn btn-primary fw-bold" onclick="saveMedicine()">حفظ</button>
-                </div>
-            </div>
+    <div id="productsGrid" style="flex: 1;"></div>
+
+    <div class="footer">
+        <a href="#" target="_blank" style="color: inherit; text-decoration: none;">Designed by VIWCOD Company</a>
+    </div>
+</div>
+
+<div id="productDetailPage" class="page hidden">
+    <div class="cart-header">
+        <h2>تفاصيل المنتج 📦</h2>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="cart-icon-btn" onclick="openCartPage()" style="padding: 6px 10px; font-size: 12px;">
+                🛒 السلة <span class="cart-badge" id="detailCartBadgeCount">0</span>
+            </button>
+            <button class="btn-back" onclick="openShopPage()">← رجوع</button>
         </div>
     </div>
+    <div id="productDetailContent"></div>
+</div>
 
-    <!-- نافذة مسح الباركود عبر الكاميرا -->
-    <div class="modal fade" id="cameraModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title fw-bold">مسح الباركود بالكاميرا</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" onclick="stopCameraScanner()"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <div id="reader"></div>
-                    <p class="text-muted small mt-2 mb-0">وجه الكاميرا نحو باركود علبة الدواء</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" onclick="stopCameraScanner()">إغلاق</button>
-                </div>
-            </div>
-        </div>
+<div id="cartPage" class="page hidden">
+    <div class="cart-header">
+        <h2>سلة الطلبات 🛒</h2>
+        <button class="btn-back" onclick="openShopPage()">← رجوع</button>
     </div>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <div id="cartItemsList"></div>
 
-    <script>
-        const API_URL = "https://script.google.com/macros/s/AKfycbyW9lVm8Yd-A4OJ8c_V52U7d3egNxmc-WEC0S-HWWAm6ueca6oAfkbIk-t5VBpXkz0s/exec";
+    <div id="cartSummarySection">
+        <div style="background: #ffffff; padding: 12px; border-radius: 12px; margin-top: 12px; border: 1px solid #e2e8f0;">
+            <label class="form-label">كود الخصم (إن وجد):</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="couponInput" class="form-input" placeholder="أدخل الكود هنا..." style="margin-bottom: 0; text-transform: uppercase;">
+                <button type="button" onclick="applyCoupon()" style="background: #0f172a; color: white; border: none; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;">تطبيق</button>
+            </div>
+            <div id="couponStatusMsg" style="font-size: 12px; margin-top: 6px; display: none;"></div>
+        </div>
 
-        function safeGetStorage(key) { try { return localStorage.getItem(key) || ''; } catch(e) { return ''; } }
-        function safeSetStorage(key, val) { try { localStorage.setItem(key, val); } catch(e) {} }
-        function safeRemoveStorage(key) { try { localStorage.removeItem(key); } catch(e) {} }
+       <div class="form-group" style="margin-top: 15px; margin-bottom: 5px;">
+            <label class="form-label" style="color: #0f172a; font-weight: 800;">📍 اختر المنطقة لحساب اجور التوصيل:</label>
+            <select id="regionSelect" class="form-input" style="border: 2px solid #0f172a;" onchange="renderCartItems()">
+                <option value="">-- يرجى اختيار المنطقة --</option>
+            </select>
+        </div>
 
-        let currentPharmacyId = safeGetStorage('pharmacyId');
-        let currentPassword = safeGetStorage('password');
-        let currentPharmacyName = safeGetStorage('pharmacyName');
+        <div class="total-box" id="cartGrandTotalBox">
+            <span>المبلغ الإجمالي:</span>
+            <span id="cartGrandTotal" style="color:#16a34a;">0 د.ع</span>
+        </div>
 
-        let allMedicines = [];
-        let bsModal = null;
-        let cameraModal = null;
-        let html5QrCode = null;
-        let targetInputFieldId = null;
-        let db = null;
-        let isSyncing = false;
+        <div class="form-group">
+            <label class="form-label">الاسم الكامل:</label>
+            <input type="text" id="custName" class="form-input" placeholder="اكتب اسمك هنا...">
 
-        // --- 1. إعداد قاعدة بيانات المتصفح (IndexedDB) للعمل أوفلاين ---
-        function initIndexedDB() {
-            return new Promise((resolve, reject) => {
-                const request = indexedDB.open("PharmacyOfflineDB", 2);
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains("medicines")) {
-                        db.createObjectStore("medicines", { keyPath: "rowId" });
-                    }
-                    if (!db.objectStoreNames.contains("syncQueue")) {
-                        db.createObjectStore("syncQueue", { keyPath: "id", autoIncrement: true });
-                    }
-                    if (!db.objectStoreNames.contains("logs")) {
-                        db.createObjectStore("logs", { keyPath: "id", autoIncrement: true });
-                    }
-                };
-                request.onsuccess = (e) => {
-                    db = e.target.result;
-                    resolve(db);
-                };
-                request.onerror = (e) => reject(e);
-            });
-        }
+            <label class="form-label">رقم الهاتف:</label>
+            <input type="text" id="custPhone" class="form-input" placeholder="0780xxxxxxx">
 
-        async function saveMedicinesToLocal(medicines) {
-            if (!db) return;
-            const tx = db.transaction("medicines", "readwrite");
-            const store = tx.objectStore("medicines");
-            await store.clear();
-            medicines.forEach(m => store.put(m));
-        }
+            <label class="form-label">العنوان التفصيلي:</label>
+            <input type="text" id="custAddress" class="form-input" placeholder="المدينة / المنطقة / أقرب نقطة دالة">
+        </div>
 
-        async function saveSingleLocalMedicine(medicine) {
-            if (!db) return;
-            const tx = db.transaction("medicines", "readwrite");
-            tx.objectStore("medicines").put(medicine);
-        }
+        <button class="btn-send-wa" onclick="sendOrderToWhatsApp()">📲 إرسال الطلب إلى واتساب المتجر</button>
+    </div>
+</div>
 
-        async function removeLocalMedicine(rowId) {
-            if (!db) return;
-            const tx = db.transaction("medicines", "readwrite");
-            tx.objectStore("medicines").delete(rowId);
-        }
+    <div id="customDialogOverlay" class="custom-dialog-overlay">
+    <div class="custom-dialog-box">
+        <div id="customDialogMessage" class="custom-dialog-msg"></div>
+        <div class="custom-dialog-actions">
+            <button type="button" id="customDialogConfirmBtn" class="custom-dialog-btn">حسناً</button>
+        </div>
+    </div>
+</div>
 
-        async function getLocalMedicines() {
-            if (!db) return [];
-            return new Promise((resolve) => {
-                const tx = db.transaction("medicines", "readonly");
-                const req = tx.objectStore("medicines").getAll();
-                req.onsuccess = () => resolve(req.result || []);
-                req.onerror = () => resolve([]);
-            });
-        }
+<script>
+function customAlert(message) {
+        return new Promise(function(resolve) {
+            var overlay = document.getElementById("customDialogOverlay");
+            var msgEl = document.getElementById("customDialogMessage");
+            var confirmBtn = document.getElementById("customDialogConfirmBtn");
 
-        async function addToSyncQueue(payload) {
-            if (!db) return;
-            const tx = db.transaction("syncQueue", "readwrite");
-            tx.objectStore("syncQueue").add({ payload, timestamp: new Date().getTime() });
-            updateNetworkStatus();
-        }
+            msgEl.innerText = message || "";
+            overlay.classList.add("active");
+            setTimeout(function() { confirmBtn.focus(); }, 30);
 
-        async function getSyncQueue() {
-            if (!db) return [];
-            return new Promise((resolve) => {
-                const tx = db.transaction("syncQueue", "readonly");
-                const req = tx.objectStore("syncQueue").getAll();
-                req.onsuccess = () => resolve(req.result || []);
-                req.onerror = () => resolve([]);
-            });
-        }
-
-        async function removeSyncQueueItem(id) {
-            if (!db) return;
-            const tx = db.transaction("syncQueue", "readwrite");
-            tx.objectStore("syncQueue").delete(id);
-        }
-
-        // --- التعامل مع السجل محلياً (IndexedDB) ---
-        async function saveLogsToLocal(logs) {
-            if (!db) return;
-            const tx = db.transaction("logs", "readwrite");
-            const store = tx.objectStore("logs");
-            await store.clear();
-            logs.forEach(l => store.put(l));
-        }
-
-        async function getLocalLogs() {
-            if (!db) return [];
-            return new Promise((resolve) => {
-                const tx = db.transaction("logs", "readonly");
-                const req = tx.objectStore("logs").getAll();
-                req.onsuccess = () => resolve((req.result || []).reverse());
-                req.onerror = () => resolve([]);
-            });
-        }
-
-        async function addLocalLog(action, details) {
-            if (!db) return;
-            const now = new Date();
-            const timestamp = now.getFullYear() + "-" +
-                String(now.getMonth() + 1).padStart(2, '0') + "-" +
-                String(now.getDate()).padStart(2, '0') + " " +
-                String(now.getHours()).padStart(2, '0') + ":" +
-                String(now.getMinutes()).padStart(2, '0') + ":" +
-                String(now.getSeconds()).padStart(2, '0');
-
-            const logObj = {
-                timestamp: timestamp,
-                userName: currentPharmacyName || "الصيدلية",
-                action: action,
-                details: details
-            };
-
-            const tx = db.transaction("logs", "readwrite");
-            tx.objectStore("logs").add(logObj);
-        }
-
-        // --- 2. إعداد شريط الحالة وخاطف الخدمة (Service Worker) ---
-        function updateNetworkStatus() {
-            const netBadge = document.getElementById('netStatusBadge');
-            const syncBadge = document.getElementById('syncStatusBadge');
-            const syncCount = document.getElementById('syncPendingCount');
-
-            if (navigator.onLine) {
-                netBadge.className = "badge bg-success rounded-pill px-3 py-2 fw-bold";
-                netBadge.innerHTML = '<i class="fa-solid fa-wifi me-1"></i> متصل';
-                processSyncQueue();
-            } else {
-                netBadge.className = "badge bg-danger rounded-pill px-3 py-2 fw-bold";
-                netBadge.innerHTML = '<i class="fa-solid fa-wifi-slash me-1"></i> أوفلاين';
+            function cleanup() {
+                overlay.classList.remove("active");
+                confirmBtn.removeEventListener("click", onClose);
+                overlay.removeEventListener("click", onBackdrop);
+                document.removeEventListener("keydown", onKeyDown);
+                resolve(true);
             }
 
-            getSyncQueue().then(queue => {
-                if (queue.length > 0) {
-                    syncBadge.classList.remove('d-none');
-                    syncCount.innerText = queue.length;
-                } else {
-                    syncBadge.classList.add('d-none');
+            function onClose() {
+                cleanup();
+            }
+
+            function onBackdrop(e) {
+                if (e.target === overlay) {
+                    cleanup();
                 }
+            }
+
+            function onKeyDown(e) {
+                if (e.key === "Escape" || e.key === "Enter") {
+                    e.preventDefault();
+                    cleanup();
+                }
+            }
+
+            confirmBtn.addEventListener("click", onClose);
+            overlay.addEventListener("click", onBackdrop);
+            document.addEventListener("keydown", onKeyDown);
+        });
+    }
+    
+    var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbysosEJcavjTjUQwXTar_v29Fv5MEanqkQDEDyTzdHyclNLpQZKRJ8fVSpcc69VLMmJuw/exec"; 
+    var PHARMACY_WA = "9647803342472";
+
+    var products = [];
+    var categories = ["الرئيسية"];
+    var activeCategory = "الرئيسية";
+    var activeBrand = null; 
+    var activeBrandLetter = 'الكل'; 
+    var cart = {};
+    var currentDetailId = null;
+    var searchQuery = "";
+    var allRegions = [];
+
+    var appliedCoupon = null;
+    var allCoupons = [];
+    var searchTimeout = null;
+
+    var slideshowInterval = null;
+    var currentSlideIndex = 0;
+    var slideshowSettings = { hideSlideshow: false, speedSeconds: 4, categories: [] };
+    var globalStoreSettings = { headerMode: "text", storeTitle: "", storeSubtitle: "", storeLogo: "", promoBanner: "", promoBannerCategory: "" };
+
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+    });
+
+    // دالة تفعيل السحب والإفلات بالماوس للتمرير الأفقي
+    function initDragScroll() {
+        var sliders = document.querySelectorAll('.brands-showcase-bar, .alphabet-bar, .categories-bar');
+        sliders.forEach(function(slider) {
+            if (slider.dataset.dragInitialized) return;
+            slider.dataset.dragInitialized = 'true';
+
+            var isDown = false;
+            var startX;
+            var scrollLeft;
+
+            slider.addEventListener('mousedown', function(e) {
+                isDown = true;
+                slider.style.cursor = 'grabbing';
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
             });
-        }
 
-        function registerServiceWorker() {
-            if ('serviceWorker' in navigator) {
-                const swCode = `
-                    self.addEventListener('install', e => self.skipWaiting());
-                    self.addEventListener('activate', e => clients.claim());
-                    self.addEventListener('fetch', e => {
-                        if (e.request.method === 'GET') {
-                            e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                        }
-                    });
-                `;
-                const blob = new Blob([swCode], { type: 'application/javascript' });
-                navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+            slider.addEventListener('mouseleave', function() {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+
+            slider.addEventListener('mouseup', function() {
+                isDown = false;
+                slider.style.cursor = 'grab';
+            });
+
+            slider.addEventListener('mousemove', function(e) {
+                if (!isDown) return;
+                e.preventDefault();
+                var x = e.pageX - slider.offsetLeft;
+                var walk = (x - startX) * 1.5;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+
+            slider.style.cursor = 'grab';
+        });
+    }
+
+    function toggleSearchBox() {
+        var box = document.getElementById('searchContainerBox');
+        if (box.classList.contains('hidden')) {
+            box.classList.remove('hidden');
+            document.getElementById('searchInput').focus();
+            resetSearchTimer();
+        } else {
+            hideSearchBox();
+        }
+    }
+
+    function hideSearchBox() {
+        var box = document.getElementById('searchContainerBox');
+        if (box) box.classList.add('hidden');
+        if (searchTimeout) clearTimeout(searchTimeout);
+        var input = document.getElementById('searchInput');
+        if (input && input.value === "") {
+            searchQuery = "";
+            renderProducts();
+        }
+    }
+
+    function resetSearchTimer() {
+        if (searchTimeout) clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(function() {
+            var input = document.getElementById('searchInput');
+            if (input && input.value.trim() === "") {
+                hideSearchBox();
+            }
+        }, 5000);
+    }
+
+    function saveCartToStorage() {
+        localStorage.setItem('user_cart', JSON.stringify(cart));
+    }
+
+    function loadCartFromStorage() {
+        var savedCart = localStorage.getItem('user_cart');
+        if (savedCart) {
+            try {
+                cart = JSON.parse(savedCart);
+            } catch(e) {
+                cart = {};
             }
         }
+    }
 
-        // --- 3. تشغيل النظام وأحداث المتصفح ---
-        document.addEventListener('DOMContentLoaded', async () => {
-            await initIndexedDB();
-            registerServiceWorker();
+    function renderRegionOptions() {
+        var select = document.getElementById("regionSelect");
+        if (!select) return;
+        var html = '<option value="" data-price="0">-- يرجى اختيار المنطقة --</option>';
+        allRegions.forEach(function(r) {
+            html += `<option value="${r.name}" data-price="${r.price}">${r.name} (توصيل: ${r.price.toLocaleString()} د.ع)</option>`;
+        });
+        select.innerHTML = html;
+    }
 
-            bsModal = new bootstrap.Modal(document.getElementById('medicineModal'));
-            cameraModal = new bootstrap.Modal(document.getElementById('cameraModal'));
+    var selectedProductVariants = {};
 
-            window.addEventListener('online', updateNetworkStatus);
-            window.addEventListener('offline', updateNetworkStatus);
-            updateNetworkStatus();
+    function escapeStoreHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
 
-            const cameraModalEl = document.getElementById('cameraModal');
-            if (cameraModalEl) {
-                cameraModalEl.addEventListener('shown.bs.modal', async () => {
-                    try {
-                        if (!html5QrCode) html5QrCode = new Html5Qrcode("reader");
-                        const config = { fps: 10, qrbox: { width: 250, height: 150 } };
-                        await html5QrCode.start(
-                            { facingMode: "environment" },
-                            config,
-                            (decodedText) => {
-                                stopCameraScanner();
-                                cameraModal.hide();
-                                playBeepSound();
-                                if (targetInputFieldId) {
-                                    document.getElementById(targetInputFieldId).value = decodedText;
-                                } else {
-                                    handleScannedBarcode(decodedText, false);
-                                }
-                            },
-                            () => {}
-                        );
-                    } catch (err) {
-                        alert("تعذر فتح الكاميرا! تأكد من إعطاء إذن استخدام الكاميرا.");
-                        cameraModal.hide();
+    function hasProductVariants(p) {
+        return !!(p && Array.isArray(p.variants) && p.variants.length > 0);
+    }
+
+    function getProductCombinations(p) {
+        if (hasProductVariants(p) && p.variants.length >= 2 && Array.isArray(p.variants[0].combinations) && p.variants[0].combinations.length > 0) {
+            return p.variants[0].combinations;
+        }
+        return null;
+    }
+
+    function findCombinationForLabels(p, labelsArray) {
+        var combos = getProductCombinations(p);
+        if (!combos || !Array.isArray(labelsArray) || labelsArray.length !== p.variants.length) return null;
+        for (var i = 0; i < combos.length; i++) {
+            var c = combos[i];
+            if (Array.isArray(c.values) && c.values.length === labelsArray.length) {
+                var match = true;
+                for (var j = 0; j < labelsArray.length; j++) {
+                    if (String(c.values[j]) !== String(labelsArray[j])) {
+                        match = false;
+                        break;
                     }
-                });
-
-                cameraModalEl.addEventListener('hidden.bs.modal', () => stopCameraScanner());
+                }
+                if (match) return c;
             }
+        }
+        return null;
+    }
 
-            if (currentPharmacyId && currentPassword) {
-                showDashboard();
-                loadMedicines();
+    function isCombinationUnavailable(p, labelsArray) {
+        if (!hasProductVariants(p)) return false;
+        for (var gIdx = 0; gIdx < labelsArray.length; gIdx++) {
+            var group = p.variants[gIdx];
+            if (!group || !Array.isArray(group.values)) return true;
+            var valObj = group.values.find(function(v) { return String(v.label) === String(labelsArray[gIdx]); });
+            if (!valObj || valObj.outOfStock) return true;
+        }
+        var combo = findCombinationForLabels(p, labelsArray);
+        if (combo && combo.outOfStock) return true;
+        return false;
+    }
+
+    function findFirstAvailableVariantIndices(p) {
+        if (!hasProductVariants(p)) return {};
+        var foundIndices = null;
+
+        function search(gIdx, currentIndices, currentLabels) {
+            if (foundIndices) return;
+            if (gIdx === p.variants.length) {
+                if (!isCombinationUnavailable(p, currentLabels)) {
+                    foundIndices = currentIndices.slice();
+                }
+                return;
             }
+            var vals = p.variants[gIdx].values || [];
+            for (var vIdx = 0; vIdx < vals.length; vIdx++) {
+                if (vals[vIdx].outOfStock) continue;
+                currentIndices.push(vIdx);
+                currentLabels.push(vals[vIdx].label);
+                search(gIdx + 1, currentIndices, currentLabels);
+                currentIndices.pop();
+                currentLabels.pop();
+            }
+        }
 
-            initPhysicalBarcodeScanner();
+        search(0, [], []);
+
+        var map = {};
+        if (foundIndices) {
+            for (var i = 0; i < foundIndices.length; i++) {
+                map[i] = foundIndices[i];
+            }
+        } else {
+            for (var g = 0; g < p.variants.length; g++) {
+                map[g] = -1;
+            }
+        }
+        return map;
+    }
+
+    function isVariantOptionAvailableForSelection(p, targetGroupIdx, targetValIdx) {
+        var group = p.variants[targetGroupIdx];
+        if (!group || !group.values || !group.values[targetValIdx] || group.values[targetValIdx].outOfStock) {
+            return false;
+        }
+        if (!getProductCombinations(p)) return true;
+
+        var possible = false;
+        function check(gIdx, currentLabels) {
+            if (possible) return;
+            if (gIdx === p.variants.length) {
+                if (!isCombinationUnavailable(p, currentLabels)) {
+                    possible = true;
+                }
+                return;
+            }
+            if (gIdx === targetGroupIdx) {
+                currentLabels.push(group.values[targetValIdx].label);
+                check(gIdx + 1, currentLabels);
+                currentLabels.pop();
+            } else if (gIdx < targetGroupIdx) {
+                var selIdx = selectedProductVariants[gIdx];
+                var selVal = (p.variants[gIdx].values && selIdx >= 0) ? p.variants[gIdx].values[selIdx] : null;
+                if (!selVal || selVal.outOfStock) return;
+                currentLabels.push(selVal.label);
+                check(gIdx + 1, currentLabels);
+                currentLabels.pop();
+            } else {
+                var vals = p.variants[gIdx].values || [];
+                for (var vIdx = 0; vIdx < vals.length; vIdx++) {
+                    if (vals[vIdx].outOfStock) continue;
+                    currentLabels.push(vals[vIdx].label);
+                    check(gIdx + 1, currentLabels);
+                    currentLabels.pop();
+                }
+            }
+        }
+
+        check(0, []);
+        return possible;
+    }
+
+    function isAllVariantsOutOfStock(p) {
+        if (!hasProductVariants(p)) return false;
+        for (var i = 0; i < p.variants.length; i++) {
+            var vals = p.variants[i].values || [];
+            var hasAvailable = vals.some(function(v) { return !v.outOfStock; });
+            if (!hasAvailable) return true;
+        }
+        if (getProductCombinations(p)) {
+            var firstAvail = findFirstAvailableVariantIndices(p);
+            return firstAvail[0] === -1;
+        }
+        return false;
+    }
+
+    function getBaseProductIdFromCartKey(key) {
+        return String(key).split("::")[0];
+    }
+
+    function getVariantTextFromCartKey(key) {
+        var parts = String(key).split("::");
+        return parts.length > 1 ? decodeURIComponent(parts.slice(1).join("::")) : "";
+    }
+
+    function getTotalProductQtyInCart(productId) {
+        var total = 0;
+        var targetId = String(productId);
+        for (var key in cart) {
+            if (getBaseProductIdFromCartKey(key) === targetId) {
+                total += (Number(cart[key]) || 0);
+            }
+        }
+        return total;
+    }
+
+    function getSelectedVariantDetails(p) {
+        if (!hasProductVariants(p)) {
+            return { valid: true, summary: "", unitPrice: Number(p.price) || 0, cartKey: String(p.id) };
+        }
+        var labels = [];
+        var rawLabels = [];
+        var unitPrice = Number(p.price) || 0;
+        var allValid = true;
+
+        for (var gIdx = 0; gIdx < p.variants.length; gIdx++) {
+            var group = p.variants[gIdx];
+            var vIdx = selectedProductVariants[gIdx];
+            var valObj = (group.values && vIdx !== undefined && vIdx >= 0) ? group.values[vIdx] : null;
+            if (!valObj || valObj.outOfStock) {
+                allValid = false;
+            } else {
+                labels.push(group.name + ": " + valObj.label);
+                rawLabels.push(valObj.label);
+                if (valObj.price !== "" && valObj.price !== null && valObj.price !== undefined && !isNaN(Number(valObj.price)) && Number(valObj.price) > 0) {
+                    unitPrice = Number(valObj.price);
+                }
+            }
+        }
+
+        if (allValid && rawLabels.length === p.variants.length) {
+            var combo = findCombinationForLabels(p, rawLabels);
+            if (combo) {
+                if (combo.outOfStock) {
+                    allValid = false;
+                }
+                if (combo.price !== "" && combo.price !== null && combo.price !== undefined && !isNaN(Number(combo.price)) && Number(combo.price) > 0) {
+                    unitPrice = Number(combo.price);
+                }
+            }
+        }
+
+        var summary = labels.join(" | ");
+        var cartKey = String(p.id) + "::" + encodeURIComponent(summary);
+        return { valid: allValid, summary: summary, unitPrice: unitPrice, cartKey: cartKey };
+    }
+
+    function getCartItemUnitPrice(p, key) {
+        var basePrice = Number(p.price) || 0;
+        var variantText = getVariantTextFromCartKey(key);
+        if (!variantText || !hasProductVariants(p)) return basePrice;
+
+        var resolvedPrice = basePrice;
+        var extractedLabels = [];
+        var pairs = variantText.split(" | ");
+        pairs.forEach(function(pair) {
+            var sepIdx = pair.indexOf(": ");
+            if (sepIdx !== -1) {
+                var gName = pair.substring(0, sepIdx);
+                var vLabel = pair.substring(sepIdx + 2);
+                extractedLabels.push(vLabel);
+                var group = p.variants.find(function(g) { return g.name === gName; });
+                if (group && Array.isArray(group.values)) {
+                    var valObj = group.values.find(function(v) { return v.label === vLabel; });
+                    if (valObj && valObj.price !== "" && valObj.price !== null && valObj.price !== undefined && !isNaN(Number(valObj.price)) && Number(valObj.price) > 0) {
+                        resolvedPrice = Number(valObj.price);
+                    }
+                }
+            }
         });
 
-        function playBeepSound() {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = "sine";
-                osc.frequency.setValueAtTime(1750, audioCtx.currentTime);
-                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.12);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.12);
-            } catch (e) {}
+        var combo = findCombinationForLabels(p, extractedLabels);
+        if (combo && combo.price !== "" && combo.price !== null && combo.price !== undefined && !isNaN(Number(combo.price)) && Number(combo.price) > 0) {
+            resolvedPrice = Number(combo.price);
         }
 
-        function showLoading(show, text = "جاري الاتصال بالسيرفر...") {
-            document.getElementById('spinnerText').innerText = text;
-            document.getElementById('loadingSpinner').classList.toggle('d-none', !show);
-        }
+        return resolvedPrice;
+    }
 
-        async function apiCall(payload) {
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                mode: 'cors',
-                redirect: 'follow',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify(payload)
-            });
-            return await res.json();
-        }
+    function selectProductVariant(productId, groupIdx, valIdx) {
+        var p = getProductById(productId);
+        if (!p || !hasProductVariants(p)) return;
+        var group = p.variants[groupIdx];
+        if (!group || !group.values || !group.values[valIdx] || group.values[valIdx].outOfStock) return;
+        if (!isVariantOptionAvailableForSelection(p, groupIdx, valIdx)) return;
 
-        // --- 4. معالجة المزامنة في الخلفية (Sync Queue Execution) ---
-        async function processSyncQueue() {
-            if (!navigator.onLine || isSyncing) return;
-            const queue = await getSyncQueue();
-            if (queue.length === 0) return;
+        selectedProductVariants[groupIdx] = valIdx;
 
-            isSyncing = true;
-            for (const item of queue) {
-                try {
-                    const res = await apiCall(item.payload);
-                    if (res && (res.success || res.authError === false)) {
-                        await removeSyncQueueItem(item.id);
-                    }
-                } catch (err) {
-                    break;
-                }
-            }
-            isSyncing = false;
-            updateNetworkStatus();
-            loadMedicines(true);
-        }
-
-        // --- 5. قراءة الباركود الفيزيائي والكاميرا ---
-        let barcodeBuffer = "";
-        let barcodeTimer = null;
-
-        function initPhysicalBarcodeScanner() {
-            document.addEventListener('keydown', (e) => {
-                const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-                if (activeTag === 'input' || activeTag === 'textarea') return;
-
-                if (e.key === 'Enter') {
-                    if (barcodeBuffer.trim().length >= 3) {
-                        e.preventDefault();
-                        handleScannedBarcode(barcodeBuffer.trim(), true);
-                        barcodeBuffer = "";
-                    }
-                } else if (e.key.length === 1) {
-                    barcodeBuffer += e.key;
-                    clearTimeout(barcodeTimer);
-                    barcodeTimer = setTimeout(() => { barcodeBuffer = ""; }, 150);
-                }
-            });
-        }
-
-        function handleScannedBarcode(code, shouldPlaySound = true) {
-            if (shouldPlaySound) playBeepSound();
-            const modalEl = document.getElementById('medicineModal');
-            if (modalEl.classList.contains('show')) {
-                document.getElementById('medBarcode').value = code;
-                return;
-            }
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) {
-                searchInput.value = code;
-                filterTable();
-            }
-        }
-
-        function startCameraScanner(targetField = null) {
-            targetInputFieldId = targetField;
-            cameraModal.show();
-        }
-
-        function stopCameraScanner() {
-            if (html5QrCode && html5QrCode.isScanning) {
-                html5QrCode.stop().catch(() => {});
-            }
-        }
-
-        // 6. تسجيل الدخول
-        async function handleLogin(e) {
-            if (e) e.preventDefault();
-            const alertBox = document.getElementById('loginAlert');
-            alertBox.classList.add('d-none');
-
-            const id = document.getElementById('pharmacyId').value.trim();
-            const pass = document.getElementById('password').value.trim();
-
-            if (!id || !pass) {
-                alertBox.innerText = 'يرجى كتابة معرف الصيدلية وكلمة المرور';
-                alertBox.classList.remove('d-none');
-                return;
+        if (getProductCombinations(p)) {
+            var currentLabels = [];
+            for (var i = 0; i < p.variants.length; i++) {
+                var idx = selectedProductVariants[i];
+                var vObj = (p.variants[i].values && idx >= 0) ? p.variants[i].values[idx] : null;
+                currentLabels.push(vObj ? vObj.label : "");
             }
 
-            showLoading(true);
-            try {
-                const data = await apiCall({ action: 'login', pharmacyId: id, password: pass });
-
-                if (data && data.success) {
-                    currentPharmacyId = id;
-                    currentPassword = pass;
-                    currentPharmacyName = data.name;
-
-                    safeSetStorage('pharmacyId', id);
-                    safeSetStorage('password', pass);
-                    safeSetStorage('pharmacyName', data.name);
-
-                    showDashboard();
-                    loadMedicines();
-                } else {
-                    alertBox.innerText = (data && data.message) ? data.message : 'معلومات الدخول غير صحيحة';
-                    alertBox.classList.remove('d-none');
-                }
-            } catch (err) {
-                alertBox.innerText = 'فشل الاتصال بـ Google API. يُرجى التأكد من توفر الإنترنت.';
-                alertBox.classList.remove('d-none');
-            } finally {
-                showLoading(false);
-            }
-        }
-
-        function showDashboard() {
-            document.getElementById('loginSection').classList.add('d-none');
-            document.getElementById('mainDashboard').classList.remove('d-none');
-            document.getElementById('displayPharmacyName').innerText = currentPharmacyName;
-        }
-
-        function handleLogout() {
-            if (confirm("هل أنت تأكد من رغبتك في تسجيل الخروج؟")) {
-                safeRemoveStorage('pharmacyId');
-                safeRemoveStorage('password');
-                safeRemoveStorage('pharmacyName');
-                location.reload();
-            }
-        }
-
-        // 7. تحميل البيانات (مع دعم الأوفلاين)
-        async function loadMedicines(silent = false) {
-            if (!silent) showLoading(true);
-            if (navigator.onLine) {
-                try {
-                    const data = await apiCall({ action: 'getMedicines', pharmacyId: currentPharmacyId, password: currentPassword });
-                    if (data.authError) {
-                        alert(data.message);
-                        handleLogout();
+            if (isCombinationUnavailable(p, currentLabels)) {
+                var fixed = false;
+                function fixSubsequent(g) {
+                    if (fixed) return;
+                    if (g === p.variants.length) {
+                        var testLabels = [];
+                        for (var k = 0; k < p.variants.length; k++) {
+                            var tIdx = selectedProductVariants[k];
+                            var tObj = (p.variants[k].values && tIdx >= 0) ? p.variants[k].values[tIdx] : null;
+                            testLabels.push(tObj ? tObj.label : "");
+                        }
+                        if (!isCombinationUnavailable(p, testLabels)) {
+                            fixed = true;
+                        }
                         return;
                     }
-                    if (data.success) {
-                        allMedicines = data.data || [];
-                        await saveMedicinesToLocal(allMedicines);
+                    if (g <= groupIdx) {
+                        fixSubsequent(g + 1);
+                        return;
                     }
-                } catch (err) {
-                    allMedicines = await getLocalMedicines();
+                    var vals = p.variants[g].values || [];
+                    for (var v = 0; v < vals.length; v++) {
+                        if (vals[v].outOfStock) continue;
+                        selectedProductVariants[g] = v;
+                        fixSubsequent(g + 1);
+                        if (fixed) return;
+                    }
                 }
-            } else {
-                allMedicines = await getLocalMedicines();
+                fixSubsequent(groupIdx + 1);
             }
-
-            updateStats();
-            filterTable();
-            if (!silent) showLoading(false);
         }
 
-        function formatDate(dateStr) {
-            if (!dateStr || dateStr === '-') return '-';
-            let s = String(dateStr).trim();
-            if (s.includes('T')) s = s.split('T')[0];
-            if (s.includes(' ')) s = s.split(' ')[0];
-            s = s.replace(/\//g, '-');
-            
-            if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-            
-            const parts = s.split('-');
-            if (parts.length === 3) {
-                if (parts[2].length === 4) {
-                    const day = parts[0].padStart(2, '0');
-                    const month = parts[1].padStart(2, '0');
-                    return `${parts[2]}-${month}-${day}`;
-                }
-                if (parts[0].length === 4) {
-                    const month = parts[1].padStart(2, '0');
-                    const day = parts[2].padStart(2, '0');
-                    return `${parts[0]}-${month}-${day}`;
-                }
-            }
+        renderDetailVariants(p);
 
-            const d = new Date(dateStr);
-            if (isNaN(d.getTime())) return s || '-';
-            const year = d.getFullYear();
-            const month = String(d.getMonth() + 1).padStart(2, '0');
-            const day = String(d.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
+        var sel = getSelectedVariantDetails(p);
+        var priceEl = document.getElementById('detailPriceDisplay');
+        if (priceEl) {
+            priceEl.innerText = sel.unitPrice.toLocaleString() + ' د.ع';
+        }
+        renderDetailQtyControls(p.id);
+    }
+
+    function renderDetailVariants(p) {
+        var box = document.getElementById('detailVariantsBox');
+        if (!box) return;
+        if (!hasProductVariants(p)) {
+            box.innerHTML = "";
+            return;
         }
 
-        function getExpiryStatus(expDateString) {
-            if (!expDateString || expDateString === '-') return { text: 'غير موضح', badge: 'bg-secondary', type: 'safe' };
-            
-            const today = new Date(); today.setHours(0, 0, 0, 0);
-            const cleanStr = formatDate(expDateString);
-            const parts = cleanStr.split('-');
-            let expDate;
-            if (parts.length === 3) {
-                expDate = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-            } else {
-                expDate = new Date(expDateString);
-            }
-            expDate.setHours(0, 0, 0, 0);
+        var html = "";
+        p.variants.forEach(function(group, gIdx) {
+            var activeIdx = selectedProductVariants[gIdx];
+            var selectedValObj = (activeIdx !== undefined && activeIdx >= 0 && group.values) ? group.values[activeIdx] : null;
+            var selectedText = selectedValObj ? escapeStoreHtml(selectedValObj.label) : "غير متوفر";
 
-            const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+            html += '<div class="variant-group-box">' +
+                '<span class="variant-group-label">' + escapeStoreHtml(group.name) + ': <span>' + selectedText + '</span></span>' +
+                '<div class="variant-pills-wrap">';
 
-            if (diffDays < 0) return { text: 'منتهي الصلاحية', badge: 'bg-danger', type: 'expired' };
-            if (diffDays <= 90) return { text: `ينتهي خلال ${diffDays} يوم`, badge: 'bg-warning text-dark', type: 'warning' };
-            return { text: 'صالح', badge: 'bg-success', type: 'safe' };
-        }
-
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;").replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
-
-        function updateStats() {
-            let safe = 0, warning = 0, expired = 0;
-            allMedicines.forEach(m => {
-                const st = getExpiryStatus(m.expDate).type;
-                if (st === 'safe') safe++;
-                else if (st === 'warning') warning++;
-                else if (st === 'expired') expired++;
-            });
-            document.getElementById('statTotal').innerText = allMedicines.length;
-            document.getElementById('statSafe').innerText = safe;
-            document.getElementById('statWarning').innerText = warning;
-            document.getElementById('statExpired').innerText = expired;
-        }
-
-        function filterTable() {
-            const searchInput = document.getElementById('searchInput');
-            const search = searchInput ? searchInput.value.toLowerCase().trim() : '';
-            const filter = document.getElementById('statusFilter') ? document.getElementById('statusFilter').value : 'all';
-
-            const filtered = allMedicines.filter(m => {
-                const nameStr = String(m.name || '').toLowerCase();
-                const batchStr = String(m.batch || '').toLowerCase();
-                const barcodeStr = String(m.barcode || '').toLowerCase();
-
-                const matchSearch = nameStr.includes(search) || 
-                                    batchStr.includes(search) || 
-                                    barcodeStr.includes(search);
-
-                const matchFilter = (filter === 'all') || (getExpiryStatus(m.expDate).type === filter);
-                return matchSearch && matchFilter;
+            (group.values || []).forEach(function(val, vIdx) {
+                var isAvailable = isVariantOptionAvailableForSelection(p, gIdx, vIdx);
+                var isSelected = (activeIdx === vIdx && isAvailable);
+                var cls = 'variant-pill' + (isSelected ? ' selected' : '') + (!isAvailable ? ' out-of-stock' : '');
+                var clickAttr = !isAvailable ? '' : ' onclick="selectProductVariant(' + p.id + ', ' + gIdx + ', ' + vIdx + ')"';
+                var outTag = !isAvailable ? ' (نفذ)' : '';
+                html += '<button type="button" class="' + cls + '"' + clickAttr + '>' + escapeStoreHtml(val.label) + outTag + '</button>';
             });
 
-            const tbody = document.getElementById('medicineTableBody');
-            if (!tbody) return;
+            html += '</div></div>';
+        });
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">لا توجد أدوية مطابقة</td></tr>';
+        box.innerHTML = html;
+    }
+
+    async function initStoreData() {
+        var container = document.getElementById('productsGrid');
+        container.innerHTML = '<p style="text-align:center; padding:30px; color:#64748b;">جارٍ تحميل المتجر...</p>';
+
+        try {
+            var [settingsRes, productsRes, catRes, regionsRes] = await Promise.all([
+                fetch(SHEET_API_URL + "?action=getSettings").then(r => r.json()).catch(() => null),
+                fetch(SHEET_API_URL).then(r => r.json()).catch(() => []),
+                fetch(SHEET_API_URL + "?action=getCategories").then(r => r.json()).catch(() => []),
+                fetch(SHEET_API_URL + "?action=getRegions").then(r => r.json()).catch(() => [])
+            ]);
+
+            if (settingsRes) {
+                globalStoreSettings.headerMode = settingsRes.headerMode || "text";
+                globalStoreSettings.storeTitle = settingsRes.storeTitle || "";
+                globalStoreSettings.storeSubtitle = settingsRes.storeSubtitle || "";
+                globalStoreSettings.storeLogo = settingsRes.storeLogo || "";
+                globalStoreSettings.promoBanner = settingsRes.promoBanner || "";
+                globalStoreSettings.promoBannerCategory = settingsRes.promoBannerCategory || "";
+
+                if (settingsRes.storeWhatsApp && String(settingsRes.storeWhatsApp).trim() !== "") {
+                    PHARMACY_WA = String(settingsRes.storeWhatsApp).trim();
+                }
+
+                slideshowSettings.hideSlideshow = !!settingsRes.hideSlideshow;
+                slideshowSettings.speedSeconds = Number(settingsRes.slideshowSpeed) || 4;
+                slideshowSettings.categories = Array.isArray(settingsRes.slideshowCategories) ? settingsRes.slideshowCategories : [];
+            }
+
+            if (settingsRes && settingsRes.status === "expired") {
+                renderStoreIdentity();
+                var catBar = document.getElementById('categoriesBar');
+                if (catBar) catBar.classList.add('hidden');
+                var slideWrap = document.getElementById('mainSlideshowWrapper');
+                if (slideWrap) slideWrap.classList.add('hidden');
+                var searchBox = document.getElementById('searchContainerBox');
+                if (searchBox) searchBox.classList.add('hidden');
+                var headerActions = document.querySelector('.header > div:last-child');
+                if (headerActions) headerActions.style.display = 'none';
+
+                container.innerHTML = '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:16px; padding:40px 20px; text-align:center; margin:20px auto; max-width:480px; box-shadow:0 4px 15px rgba(0,0,0,0.04);">' +
+                    '<div style="font-size:46px; margin-bottom:12px;">🛍️</div>' +
+                    '<h2 style="color:#0f172a; font-size:18px; font-weight:800; margin-bottom:8px;">المتجر مغلق مؤقتاً للتحديث</h2>' +
+                    '<p style="color:#64748b; font-size:13px; line-height:1.6;">نعمل حالياً على تحديث المتجر وتجهيز المنتجات، سنعود للعمل قريباً. شكراً لتفهمكم!</p>' +
+                '</div>';
                 return;
             }
 
-            tbody.innerHTML = filtered.map((m, idx) => {
-                const st = getExpiryStatus(m.expDate);
-                const displayExp = formatDate(m.expDate);
-                const bCode = m.barcode ? String(m.barcode) : '';
-                const price = m.price !== undefined && m.price !== null && m.price !== '' ? String(m.price) : '-';
-                return `
-                    <tr>
-                        <td>${idx + 1}</td>
-                        <td><span class="badge bg-light text-dark border"><i class="fa-solid fa-barcode me-1"></i>${escapeHtml(bCode || '-')}</span></td>
-                        <td class="fw-bold">${escapeHtml(m.name)}</td>
-                        <td class="fw-bold text-success">${escapeHtml(price)}</td>
-                        <td>${escapeHtml(m.batch || '-')}</td>
-                        <td>${displayExp}</td>
-                        <td><span class="badge ${st.badge}">${st.text}</span></td>
-                        <td class="text-center">
-                            <button class="btn btn-sm btn-outline-primary me-1" onclick="openEditModal('${m.rowId}', '${escapeHtml(m.name)}', '${escapeHtml(m.batch)}', '${m.expDate}', '${escapeHtml(bCode)}', '${escapeHtml(m.price || '')}')">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>
-                            <button class="btn btn-sm btn-outline-danger" onclick="deleteMedicine('${m.rowId}', '${escapeHtml(m.name)}')">
-                                <i class="fa-solid fa-trash"></i>
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
+            allRegions = Array.isArray(regionsRes) ? regionsRes : [];
+            renderRegionOptions();
 
-        // 8. إضافة وتعديل مع الدعم الكامل للأوفلاين والمزامنة
-        function openAddModal() {
-            document.getElementById('modalTitle').innerText = 'إضافة دواء جديد';
-            document.getElementById('editRowId').value = '';
-            document.getElementById('medicineForm').reset();
-            bsModal.show();
-        }
+            products = (settingsRes && settingsRes.hideAllStore) ? [] : (Array.isArray(productsRes) ? productsRes : []);
 
-        function openEditModal(rowId, name, batch, expDate, barcode = '', price = '') {
-            document.getElementById('modalTitle').innerText = 'تعديل بيانات الدواء';
-            document.getElementById('editRowId').value = rowId;
-            document.getElementById('medBarcode').value = barcode;
-            document.getElementById('medName').value = name;
-            document.getElementById('medBatch').value = batch;
-            document.getElementById('medExpDate').value = formatDate(expDate);
-            document.getElementById('medPrice').value = price;
-            bsModal.show();
-        }
-
-        async function saveMedicine() {
-            const rowId = document.getElementById('editRowId').value;
-            const barcode = document.getElementById('medBarcode').value.trim();
-            const name = document.getElementById('medName').value.trim();
-            const batch = document.getElementById('medBatch').value.trim();
-            const expDate = document.getElementById('medExpDate').value;
-            const price = document.getElementById('medPrice').value.trim();
-
-            if (!name || !expDate) return alert('يرجى كتابة اسم الدواء وتاريخ الانتهاء');
-
-            showLoading(true);
-            const action = rowId ? 'updateMedicine' : 'addMedicine';
-            const payload = { action, pharmacyId: currentPharmacyId, password: currentPassword, rowId, barcode, name, batch, expDate, price };
-
-            if (navigator.onLine) {
-                try {
-                    const res = await apiCall(payload);
-                    if (res.success) {
-                        bsModal.hide();
-                        loadMedicines();
-                    } else alert(res.message || 'خطأ في الحفظ');
-                } catch (err) {
-                    await saveOfflineFallback(payload);
-                } finally {
-                    showLoading(false);
+            var cartChanged = false;
+            for (var cartId in cart) {
+                var baseId = getBaseProductIdFromCartKey(cartId);
+                var prodItem = getProductById(baseId);
+                if (prodItem && (isProductOutOfStock(prodItem) || isAllVariantsOutOfStock(prodItem))) {
+                    delete cart[cartId];
+                    cartChanged = true;
                 }
+            }
+            if (cartChanged) {
+                saveCartToStorage();
+            }
+
+            var backendCategories = Array.isArray(catRes) ? catRes : [];
+            var catList = ["الرئيسية", "المنتجات المميزة"];
+            for (var i = 0; i < backendCategories.length; i++) {
+                if (backendCategories[i] && catList.indexOf(backendCategories[i]) === -1) {
+                    catList.push(backendCategories[i]);
+                }
+            }
+            for (var j = 0; j < products.length; j++) {
+                if (products[j].category && catList.indexOf(products[j].category) === -1) {
+                    catList.push(products[j].category);
+                }
+            }
+            categories = catList;
+
+            renderStoreIdentity();
+            renderCategories();
+            initSlideshow();
+            renderProducts();
+
+        } catch (error) {
+            container.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">تعذر تحميل المتجر، تأكد من اتصال الإنترنت.</p>';
+        }
+    }
+
+    function renderStoreIdentity() {
+        var container = document.getElementById("storeHeaderIdentityContainer");
+        if (!container) return;
+
+        if (globalStoreSettings.headerMode === "logo" && globalStoreSettings.storeLogo) {
+            container.innerHTML = `<img src="${globalStoreSettings.storeLogo}" alt="Logo" class="header-logo">`;
+        } else {
+            container.innerHTML = `
+                <h1>${globalStoreSettings.storeTitle || ""}</h1>
+                <p>${globalStoreSettings.storeSubtitle || ""}</p>
+            `;
+        }
+    }
+
+    function initSlideshow() {
+        var wrapper = document.getElementById("mainSlideshowWrapper");
+        var container = document.getElementById("slideshowContainer");
+        var dotsContainer = document.getElementById("slideshowDots");
+
+        if (!wrapper) return;
+
+        if (slideshowSettings.hideSlideshow || searchQuery !== "" || activeCategory !== "الرئيسية") {
+            wrapper.classList.add("hidden");
+            clearInterval(slideshowInterval);
+            return;
+        }
+
+        var slideItems = slideshowSettings.categories;
+        if (!slideItems || slideItems.length === 0) {
+            wrapper.classList.add("hidden");
+            return;
+        }
+
+        wrapper.classList.remove("hidden");
+        var html = "";
+        var dotsHtml = "";
+
+        slideItems.forEach((item, idx) => {
+            var imgTag = item.image ? `<img src="${item.image}" alt="${item.category}">` : `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%; background:#1e293b; color:#38bdf8; font-size:24px; font-weight:bold;">📁 ${item.category}</div>`;
+
+            html += `
+                <div class="slide-item" onclick="selectCategory('${item.category}')">
+                    <div class="slide-img-box">${imgTag}</div>
+                </div>
+            `;
+            dotsHtml += `<div class="dot ${idx === 0 ? 'active' : ''}" onclick="goToSlide(${idx})"></div>`;
+        });
+
+        container.innerHTML = html;
+        dotsContainer.innerHTML = dotsHtml;
+        currentSlideIndex = 0;
+        goToSlide(0);
+
+        startSlideshowTimer();
+    }
+
+    function startSlideshowTimer() {
+        clearInterval(slideshowInterval);
+        var speed = (slideshowSettings.speedSeconds || 4) * 1000;
+        slideshowInterval = setInterval(() => {
+            moveSlide(1);
+        }, speed);
+    }
+
+    function pauseSlideshow() { clearInterval(slideshowInterval); }
+    function resumeSlideshow() { startSlideshowTimer(); }
+
+    function moveSlide(direction) {
+        var container = document.getElementById("slideshowContainer");
+        var slides = container.querySelectorAll(".slide-item");
+        if (slides.length === 0) return;
+
+        currentSlideIndex += direction;
+        if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+        if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+
+        goToSlide(currentSlideIndex);
+    }
+
+    function goToSlide(index) {
+        var container = document.getElementById("slideshowContainer");
+        var dots = document.querySelectorAll("#slideshowDots .dot");
+        currentSlideIndex = index;
+
+        container.style.transform = `translateX(${index * 100}%)`;
+
+        dots.forEach((d, idx) => {
+            if (idx === index) d.classList.add("active");
+            else d.classList.remove("active");
+        });
+    }
+
+    function fetchCouponsFromSheet() {
+        fetch(SHEET_API_URL + "?action=getCoupons")
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                allCoupons = Array.isArray(data) ? data : [];
+            })
+            .catch(function(err) {
+                console.log("Error fetching coupons:", err);
+            });
+    }
+
+    async function applyCoupon() {
+        var input = document.getElementById("couponInput");
+        var msg = document.getElementById("couponStatusMsg");
+        if (!input) return;
+
+        var codeVal = input.value.trim().toUpperCase();
+        if (!codeVal) {
+            appliedCoupon = null;
+            msg.style.display = "block";
+            msg.style.color = "#ef4444";
+            msg.innerText = "يرجى كتابة كود الخصم أولاً";
+            renderCartItems();
+            return;
+        }
+
+        msg.style.display = "block";
+        msg.style.color = "#64748b";
+        msg.innerText = "جارٍ التحقق من الكود...";
+
+        try {
+            var res = await fetch(SHEET_API_URL + "?action=getCoupons");
+            var data = await res.json();
+            if (Array.isArray(data)) {
+                allCoupons = data;
+            }
+        } catch(e) {}
+
+        var found = Array.isArray(allCoupons) ? allCoupons.find(c => String(c.code).trim().toUpperCase() === codeVal) : null;
+
+        if (found) {
+            var subTotal = 0;
+            for (var id in cart) {
+                var p = getProductById(getBaseProductIdFromCartKey(id));
+                if (p) {
+                    subTotal += getCartItemUnitPrice(p, id) * cart[id];
+                }
+            }
+
+            if (found.minAmount !== undefined && found.minAmount !== null && found.minAmount !== "" && !isNaN(Number(found.minAmount))) {
+                if (subTotal < Number(found.minAmount)) {
+                    appliedCoupon = null;
+                    msg.style.display = "block";
+                    msg.style.color = "#ef4444";
+                    msg.innerText = "❌ عذراً، الحد الأدنى لاستخدام هذا الكود هو " + Number(found.minAmount).toLocaleString() + " د.ع";
+                    renderCartItems();
+                    return;
+                }
+            }
+
+            if (found.usageLimit !== undefined && found.usageLimit !== null && found.usageLimit !== "" && !isNaN(Number(found.usageLimit))) {
+                var couponUses = JSON.parse(localStorage.getItem('coupon_uses') || '{}');
+                var usedCount = couponUses[found.code] || 0;
+                if (usedCount >= Number(found.usageLimit)) {
+                    appliedCoupon = null;
+                    msg.style.display = "block";
+                    msg.style.color = "#ef4444";
+                    msg.innerText = "❌ عذراً، لقد استنفدت الحد الأقصى لاستخدام هذا الكود";
+                    renderCartItems();
+                    return;
+                }
+            }
+
+            appliedCoupon = found;
+            msg.style.display = "block";
+            msg.style.color = "#16a34a";
+            msg.innerText = "✅ تم تطبيق كود الخصم بنجاح (" + found.discount + "%)";
+        } else {
+            appliedCoupon = null;
+            msg.style.display = "block";
+            msg.style.color = "#ef4444";
+            msg.innerText = "❌ كود الخصم غير صحيح أو غير فعال";
+        }
+
+        renderCartItems();
+    }
+
+    function renderCategories() {
+        var html = "";
+        for (var i = 0; i < categories.length; i++) {
+            var cat = categories[i];
+            var activeClass = (cat === activeCategory) ? "active" : "";
+            html += '<div class="category-tab ' + activeClass + '" onclick="selectCategory(\'' + cat + '\')">' + cat + '</div>';
+        }
+        var bar = document.getElementById('categoriesBar');
+        if (bar) {
+            bar.innerHTML = html;
+            if (activeBrand) {
+                bar.classList.add('hidden');
             } else {
-                await saveOfflineFallback(payload);
-                showLoading(false);
+                bar.classList.remove('hidden');
             }
         }
+        initDragScroll();
+    }
 
-        async function saveOfflineFallback(payload) {
-            let actName = '';
-            if (payload.action === 'addMedicine') {
-                const localObj = {
-                    rowId: "local_" + Date.now(),
-                    name: payload.name,
-                    batch: payload.batch,
-                    expDate: payload.expDate,
-                    barcode: payload.barcode,
-                    price: payload.price
-                };
-                allMedicines.unshift(localObj);
-                await saveSingleLocalMedicine(localObj);
-                actName = 'إضافة دواء (أوفلاين)';
-                await addLocalLog(actName, 'تم إضافة: ' + payload.name);
-            } else {
-                const idx = allMedicines.findIndex(m => String(m.rowId) === String(payload.rowId));
-                if (idx !== -1) {
-                    allMedicines[idx] = { ...allMedicines[idx], name: payload.name, batch: payload.batch, expDate: payload.expDate, barcode: payload.barcode, price: payload.price };
-                    await saveSingleLocalMedicine(allMedicines[idx]);
-                }
-                actName = 'تعديل دواء (أوفلاين)';
-                await addLocalLog(actName, 'تم تعديل بيانات الدواء: ' + payload.name);
-            }
-            await addToSyncQueue(payload);
-            bsModal.hide();
-            updateStats();
-            filterTable();
-            alert('تم الحفظ محلياً (أوفلاين). ستتم المزامنة تلقائياً عند الاتصال بالإنترنت.');
+    function selectCategory(cat) {
+        activeBrand = null; 
+        activeCategory = cat;
+        renderCategories();
+        renderProducts();
+        initSlideshow();
+        window.scrollTo(0, 0); 
+    }
+
+    function filterByBrand(brandName) {
+        activeBrand = brandName; 
+        activeCategory = "الرئيسية";
+        renderCategories();
+        var searchInput = document.getElementById('searchInput');
+        searchInput.value = brandName;
+        onSearchInput();
+        window.scrollTo(0, 0);
+    }
+
+    function filterByLetter(letter) {
+        activeBrandLetter = letter;
+        renderProducts();
+    }
+
+    function onSearchInput() {
+        resetSearchTimer();
+        var input = document.getElementById('searchInput');
+        searchQuery = input.value.trim().toLowerCase();
+        
+        if (searchQuery === "") {
+            activeBrand = null;
+            renderCategories();
         }
 
-        // 9. حذف أوفلاين/أونلاين
-        async function deleteMedicine(rowId, name) {
-            if (!confirm(`تأكيد حذف الدواء: "${name}"؟`)) return;
-            showLoading(true);
-            const payload = { action: 'deleteMedicine', pharmacyId: currentPharmacyId, password: currentPassword, rowId };
-
-            if (navigator.onLine) {
-                try {
-                    const res = await apiCall(payload);
-                    if (res.success) loadMedicines();
-                    else alert(res.message);
-                } catch (err) {
-                    await deleteOfflineFallback(rowId, name, payload);
-                } finally {
-                    showLoading(false);
-                }
-            } else {
-                await deleteOfflineFallback(rowId, name, payload);
-                showLoading(false);
-            }
+        var clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) {
+            clearBtn.style.display = input.value.length > 0 ? 'block' : 'none';
         }
+        
+        renderProducts();
+        initSlideshow();
+    }
 
-        async function deleteOfflineFallback(rowId, name, payload) {
-            allMedicines = allMedicines.filter(m => String(m.rowId) !== String(rowId));
-            await removeLocalMedicine(rowId);
-            await addToSyncQueue(payload);
-            await addLocalLog('حذف دواء (أوفلاين)', 'تم حذف الدواء: ' + name);
-            updateStats();
-            filterTable();
-            alert('تم الحذف محلياً. ستتم المزامنة مع السيرفر فور توفر الإنترنت.');
-        }
+    function clearSearch() {
+        activeBrand = null;
+        var input = document.getElementById('searchInput');
+        input.value = '';
+        onSearchInput();
+        input.focus();
+    }
 
-        // 10. استيراد Excel
-        async function importExcel(e) {
-            const file = e.target.files[0];
-            if (!file) return;
+    function resetToHome() {
+        activeBrand = null;
+        activeCategory = "الرئيسية";
+        activeBrandLetter = 'الكل';
+        searchQuery = "";
+        var input = document.getElementById('searchInput');
+        if (input) input.value = '';
+        var clearBtn = document.getElementById('clearSearchBtn');
+        if (clearBtn) clearBtn.style.display = 'none';
+        renderCategories();
+        renderProducts();
+        initSlideshow();
+        window.scrollTo(0, 0);
+    }
 
-            const reader = new FileReader();
-            reader.onload = async (evt) => {
-                try {
-                    const data = new Uint8Array(evt.target.result);
-                    const workbook = XLSX.read(data, { type: 'array', cellDates: true });
-                    const sheet = workbook.Sheets[workbook.SheetNames[0]];
-                    const json = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+    function renderProducts() {
+        var container = document.getElementById('productsGrid');
+        var filterBanner = document.getElementById('activeFilterBanner');
+        var filterText = document.getElementById('activeFilterText');
 
-                    let medicines = [];
-                    for (let i = 1; i < json.length; i++) {
-                        const row = json[i];
-                        if (row && row[0]) {
-                            const name = String(row[0]).trim();
-                            const batch = row[1] ? String(row[1]).trim() : '';
-                            const expDate = row[2] ? formatDate(row[2]) : '';
-                            const barcode = row[3] ? String(row[3]).trim() : '';
-                            const price = row[4] ? String(row[4]).trim() : '';
-                            if (name && expDate) medicines.push({ name, batch, expDate, barcode, price });
-                        }
-                    }
-
-                    if (medicines.length === 0) return alert('لم يتم العثور على أدوية صالحة بالملف');
-
-                    showLoading(true);
-                    const payload = { action: 'addMedicinesBulk', pharmacyId: currentPharmacyId, password: currentPassword, medicines };
-
-                    if (navigator.onLine) {
-                        const res = await apiCall(payload);
-                        if (res.success) {
-                            alert(`✅ تم استيراد (${res.count}) دواء بنجاح`);
-                            loadMedicines();
-                        } else alert(res.message);
-                    } else {
-                        for (let m of medicines) {
-                            const tempMed = { ...m, rowId: "local_" + Date.now() + "_" + Math.random() };
-                            allMedicines.unshift(tempMed);
-                            await saveSingleLocalMedicine(tempMed);
-                        }
-                        await addToSyncQueue(payload);
-                        await addLocalLog('استيراد جماعي (أوفلاين)', `تم استيراد (${medicines.length}) دواء محلياً`);
-                        updateStats();
-                        filterTable();
-                        alert(`✅ تم استيراد (${medicines.length}) دواء محلياً (أوفلاين). ستتم المزامنة فور توفر الإنترنت.`);
-                    }
-                } catch (err) {
-                    alert('خطأ في ملف الإكسل');
-                } finally {
-                    showLoading(false);
-                    e.target.value = '';
-                }
-            };
-            reader.readAsBuffer(file);
-        }
-
-        // 11. تصدير Excel
-        function exportToExcel() {
-            if (allMedicines.length === 0) return alert('لا توجد بيانات للتصدير');
-            const exportData = allMedicines.map((m, idx) => ({
-                "ت": idx + 1, "الباركود": m.barcode || '', "اسم الدواء": m.name, "السعر": m.price || '', "الوجبة": m.batch || '',
-                "تاريخ الانتهاء": formatDate(m.expDate), "الحالة": getExpiryStatus(m.expDate).text
-            }));
-            const ws = XLSX.utils.json_to_sheet(exportData);
-            const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, "المخزون");
-            XLSX.writeFile(wb, `مخزون_${currentPharmacyName}_${formatDate(new Date())}.xlsx`);
-        }
-
-        // 12. سجل العمليات (يعمل أوفلاين وأونلاين)
-        async function loadLogs() {
-            const tbody = document.getElementById('logsTableBody');
-            if (!tbody) return;
-            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">جاري التحميل...</td></tr>';
+        if (searchQuery !== "" || activeCategory !== "الرئيسية") {
+            var isCategoryFilter = activeCategory !== "الرئيسية" && searchQuery === "";
             
-            let logs = [];
-
-            if (navigator.onLine) {
-                try {
-                    const res = await apiCall({ action: 'getLogs', pharmacyId: currentPharmacyId, password: currentPassword });
-                    if (res && res.success) {
-                        logs = res.data || [];
-                        await saveLogsToLocal(logs);
-                    } else {
-                        logs = await getLocalLogs();
-                    }
-                } catch (err) {
-                    logs = await getLocalLogs();
+            if (filterBanner && filterText) {
+                filterBanner.classList.remove('hidden');
+                if (isCategoryFilter) {
+                    filterText.innerText = '📁 قائمة: ' + activeCategory;
+                } else if (searchQuery !== "") {
+                    filterText.innerText = '🏷️ نتائج البحث (الماركة/البحث): ' + searchQuery;
                 }
-            } else {
-                logs = await getLocalLogs();
             }
 
-            if (logs.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-3">لا توجد عمليات مسجلة</td></tr>';
-                return;
+            container.innerHTML = '';
+            renderStandardGrid();
+            return;
+        } else {
+            if (filterBanner) {
+                filterBanner.classList.add('hidden');
             }
-
-            tbody.innerHTML = logs.map(l => `
-                <tr>
-                    <td><small>${escapeHtml(l.timestamp)}</small></td>
-                    <td>${escapeHtml(l.userName)}</td>
-                    <td><span class="badge bg-info text-dark">${escapeHtml(l.action)}</span></td>
-                    <td>${escapeHtml(l.details)}</td>
-                </tr>
-            `).join('');
         }
 
-// الاستماع لتغيير الـ Service Worker وإعادة تحميل الصفحة تلقائياً
-navigator.serviceWorker.addEventListener('controllerchange', () => {
-  window.location.reload();
-});
-    </script>
-    <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js')
-      .then(() => console.log("PWA Service Worker Registered"));
-  }
-    </script>
+        var html = "";
+
+        var featuredProducts = products.filter(function(p) {
+            return p.pinned === true || p.pinned === "TRUE" || p.pinned === "true" || p.pinned === 1;
+        });
+
+        if (featuredProducts.length > 0) {
+            html += createCategorySection("⭐ المنتجات المميزة", featuredProducts, "المنتجات المميزة");
+
+            var uniqueBrands = [];
+            for (var b = 0; b < products.length; b++) {
+                if (products[b].brand && uniqueBrands.indexOf(products[b].brand) === -1) {
+                    uniqueBrands.push(products[b].brand);
+                }
+            }
+            uniqueBrands.sort(); 
+
+            if (uniqueBrands.length > 0) {
+                html += '<div style="background: #ffffff; border-radius: 16px; border: 1px solid #cbd5e1; padding: 16px; margin-bottom: 25px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);">' +
+                        '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">' +
+                            '<div style="font-weight: 900; font-size: 14px; color: #0f172a;">🌟 ابرز الماركات العالمية (A-Z):</div>' +
+                        '</div>';
+
+                var availableLetters = ['الكل'];
+                for (var i = 0; i < uniqueBrands.length; i++) {
+                    var firstLetter = uniqueBrands[i].charAt(0).toUpperCase();
+                    if (availableLetters.indexOf(firstLetter) === -1) {
+                        availableLetters.push(firstLetter);
+                    }
+                }
+
+                html += '<div class="alphabet-bar">';
+                for (var l = 0; l < availableLetters.length; l++) {
+                    var letVal = availableLetters[l];
+                    var isAct = (activeBrandLetter === letVal) ? 'active' : '';
+                    html += '<div class="alphabet-chip ' + isAct + '" onclick="filterByLetter(\'' + letVal + '\')">' + letVal + '</div>';
+                }
+                html += '</div>';
+
+                var filteredBrands = uniqueBrands.filter(function(brand) {
+                    if (activeBrandLetter === 'الكل' || !activeBrandLetter) return true;
+                    return brand.charAt(0).toUpperCase() === activeBrandLetter;
+                });
+
+                html += '<div class="brands-showcase-bar" style="margin: 0; border: none; box-shadow: none; padding: 8px 0;">';
+                if (filteredBrands.length > 0) {
+                    for (var i = 0; i < filteredBrands.length; i++) {
+                        html += '<div class="brand-chip" onclick="filterByBrand(\'' + filteredBrands[i] + '\')">' + filteredBrands[i] + '</div>';
+                    }
+                } else {
+                    html += '<div style="color: #64748b; font-size: 13px; padding: 10px;">لا توجد ماركات تبدأ بهذا الحرف</div>';
+                }
+                html += '</div></div>';
+            }
+
+            if (globalStoreSettings.promoBanner) {
+                var bannerClickAttr = globalStoreSettings.promoBannerCategory ? 'onclick="selectCategory(\'' + globalStoreSettings.promoBannerCategory + '\')" style="cursor: pointer;"' : '';
+                html += '<div class="promo-banner-wrapper" ' + bannerClickAttr + '><img src="' + globalStoreSettings.promoBanner + '" alt="Promotional Banner"></div>';
+            }
+        }
+
+        for (var i = 0; i < categories.length; i++) {
+            var cat = categories[i];
+            if (cat === "الرئيسية" || cat === "المنتجات المميزة") continue;
+
+            var catProducts = products.filter(function(p) { return p.category === cat; });
+            if (catProducts.length > 0) {
+                html += createCategorySection(cat, catProducts, cat);
+            }
+        }
+
+        if (products.length === 0) {
+            html = '<p style="text-align:center; padding:30px; color:#64748b;">لا توجد منتجات متاحة حالياً</p>';
+        }
+
+        container.innerHTML = html;
+        updateBadge();
+        initDragScroll();
+    }
+
+    function isProductOutOfStock(p) {
+        if (!p) return false;
+        return (p.outOfStock === true || p.outOfStock === "TRUE" || p.outOfStock === "true" || p.outOfStock === 1);
+    }
+
+    function createCategorySection(title, prodList, categoryName) {
+        var sectionHtml = '<div style="margin-bottom: 34px;">' +
+            '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 0 4px;">' +
+                '<h3 style="font-size: 16px; font-weight: 800; color: #0f172a;">' + title + '</h3>' +
+                '<span onclick="selectCategory(\'' + categoryName + '\')" style="font-size: 14px; font-weight: 700; color: #2563eb; cursor: pointer;">عرض المزيد ❯</span>' +
+            '</div>' +
+            '<div style="display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none;">';
+
+        for (var i = 0; i < prodList.length; i++) {
+            var p = prodList[i];
+            var outOfStock = isProductOutOfStock(p) || isAllVariantsOutOfStock(p);
+            var hasVariants = hasProductVariants(p);
+            var qty = hasVariants ? getTotalProductQtyInCart(p.id) : (cart[p.id] || 0);
+            var cardImage = (p.images && p.images.length > 0) ? p.images[0] : p.image;
+            var imgStyle = outOfStock ? ' style="opacity:0.65;"' : '';
+            var imageContent = (cardImage && cardImage.trim().startsWith('http')) 
+                ? '<img src="' + cardImage + '" alt="' + p.name + '"' + imgStyle + ' onerror="this.onerror=null; this.parentNode.innerHTML=\'' + p.icon + '\';">'
+                : p.icon;
+            var outBadge = outOfStock ? '<span style="position:absolute; top:5px; right:5px; background:rgba(220,38,38,0.92); color:#ffffff; padding:2px 6px; border-radius:6px; font-size:9px; font-weight:700; z-index:2;">نفذت الكمية</span>' : '';
+
+            sectionHtml += '<div class="product-card" style="flex: 0 0 130px; min-width: 130px;" onclick="openProductDetail(' + p.id + ')">' +
+                '<div class="img-box" style="height: 100px;">' + outBadge + imageContent + '</div>' +
+                '<div class="product-details">' +
+                    '<span class="brand-tag">' + p.brand + '</span>' +
+                    '<div class="product-title">' + p.name + '</div>' +
+                    '<div class="product-price">' + p.price.toLocaleString() + ' د.ع</div>' +
+                '</div>' +
+                '<div class="qty-controls" onclick="event.stopPropagation()">';
+
+            if (outOfStock) {
+                sectionHtml += '<button class="btn-qty" disabled style="width:100%; background:#e2e8f0; color:#64748b; cursor:not-allowed; font-size:10px;">غير متوفر حالياً</button>';
+            } else if (hasVariants) {
+                var btnLabel = qty > 0 ? ('⚙️ الخيارات (' + qty + ')') : '⚙️ اختر الخيارات';
+                sectionHtml += '<button class="btn-qty btn-plus" onclick="openProductDetail(' + p.id + ')">' + btnLabel + '</button>';
+            } else if (qty > 0) {
+                sectionHtml += '<button class="btn-qty btn-minus" onclick="changeQty(' + p.id + ', -1)">-</button>' +
+                        '<span class="qty-number">' + qty + '</span>' +
+                        '<button class="btn-qty btn-plus" style="width:26px;" onclick="changeQty(' + p.id + ', 1)">+</button>';
+            } else {
+                sectionHtml += '<button class="btn-qty btn-plus" onclick="changeQty(' + p.id + ', 1)">+ إضافة للسلة</button>';
+            }
+
+            sectionHtml += '</div></div>';
+        }
+
+        sectionHtml += '</div></div>';
+        return sectionHtml;
+    }
+
+    function renderStandardGrid() {
+        var container = document.getElementById('productsGrid');
+
+        var html = '<div class="products-grid-view">';
+        var matchCount = 0;
+
+        for (var i = 0; i < products.length; i++) {
+            var p = products[i];
+            var isPinned = (p.pinned === true || p.pinned === "TRUE" || p.pinned === "true" || p.pinned === 1);
+            var matchesCategory = (searchQuery !== "" || activeCategory === "الرئيسية" || 
+                (activeCategory === "المنتجات المميزة" ? isPinned : (p.category === activeCategory)));
+            
+            var pName = (p.name || "").toLowerCase();
+            var pBrand = (p.brand || "").toLowerCase();
+            var matchesSearch = (searchQuery === "") || (pName.indexOf(searchQuery) !== -1 || pBrand.indexOf(searchQuery) !== -1);
+
+            if (matchesCategory && matchesSearch) {
+                matchCount++;
+                var outOfStock = isProductOutOfStock(p) || isAllVariantsOutOfStock(p);
+                var hasVariants = hasProductVariants(p);
+                var qty = hasVariants ? getTotalProductQtyInCart(p.id) : (cart[p.id] || 0);
+                var cardImage = (p.images && p.images.length > 0) ? p.images[0] : p.image;
+                var imgStyle = outOfStock ? ' style="opacity:0.65;"' : '';
+                var imageContent = (cardImage && cardImage.trim().startsWith('http')) 
+                    ? '<img src="' + cardImage + '" alt="' + p.name + '"' + imgStyle + ' onerror="this.onerror=null; this.parentNode.innerHTML=\'' + p.icon + '\';">'
+                    : p.icon;
+                var outBadge = outOfStock ? '<span style="position:absolute; top:6px; right:6px; background:rgba(220,38,38,0.92); color:#ffffff; padding:2px 7px; border-radius:6px; font-size:10px; font-weight:700; z-index:2;">نفذت الكمية</span>' : '';
+
+                html += '<div class="product-card" onclick="openProductDetail(' + p.id + ')">' +
+                    '<div class="img-box">' + outBadge + imageContent + '</div>' +
+                    '<div class="product-details">' +
+                        '<span class="brand-tag">' + p.brand + '</span>' +
+                        '<div class="product-title">' + p.name + '</div>' +
+                        '<div class="product-price">' + p.price.toLocaleString() + ' د.ع</div>' +
+                    '</div>' +
+                    '<div class="qty-controls" onclick="event.stopPropagation()">';
+
+                if (outOfStock) {
+                    html += '<button class="btn-qty" disabled style="width:100%; background:#e2e8f0; color:#64748b; cursor:not-allowed; font-size:11px;">غير متوفر حالياً</button>';
+                } else if (hasVariants) {
+                    var btnLabel = qty > 0 ? ('⚙️ الخيارات (' + qty + ')') : '⚙️ اختر الخيارات';
+                    html += '<button class="btn-qty btn-plus" onclick="openProductDetail(' + p.id + ')">' + btnLabel + '</button>';
+                } else if (qty > 0) {
+                    html += '<button class="btn-qty btn-minus" onclick="changeQty(' + p.id + ', -1)">-</button>' +
+                            '<span class="qty-number">' + qty + '</span>' +
+                            '<button class="btn-qty btn-plus" style="width:26px;" onclick="changeQty(' + p.id + ', 1)">+</button>';
+                } else {
+                    html += '<button class="btn-qty btn-plus" onclick="changeQty(' + p.id + ', 1)">+ إضافة للسلة</button>';
+                }
+
+                html += '</div></div>';
+            }
+        }
+
+        html += '</div>';
+
+        if (matchCount === 0 && products.length > 0) {
+            html = '<p style="text-align:center; padding:30px; color:#64748b;">لا توجد نتائج مطابقة</p>';
+        }
+
+        container.innerHTML = html;
+        updateBadge();
+    }
+
+    function renderStandardGridForSearch(hasTopHeader) {
+        renderStandardGrid();
+    }
+
+    function scrollGallery(direction) {
+        var box = document.getElementById('detailImgBox');
+        if (box) {
+            var scrollAmount = box.clientWidth;
+            box.scrollBy({ left: direction * scrollAmount * -1, behavior: 'smooth' });
+        }
+    }
+
+    function openProductDetail(id) {
+        var p = getProductById(id);
+        if (!p) return;
+        currentDetailId = id;
+        var outOfStock = isProductOutOfStock(p) || isAllVariantsOutOfStock(p);
+
+        selectedProductVariants = {};
+        if (hasProductVariants(p)) {
+            selectedProductVariants = findFirstAvailableVariantIndices(p);
+        }
+
+        var initialPrice = getSelectedVariantDetails(p).unitPrice;
+
+        document.getElementById('shopPage').classList.add('hidden');
+        document.getElementById('cartPage').classList.add('hidden');
+        document.getElementById('productDetailPage').classList.remove('hidden');
+        window.scrollTo(0, 0); 
+
+        var imgList = (p.images && p.images.length > 0) ? p.images : ((p.image && p.image.trim().startsWith('http')) ? [p.image] : []);
+        var imageContent = "";
+        var imageCount = 0;
+
+        if (imgList.length > 0) {
+            for (var k = 0; k < imgList.length; k++) {
+                if (imgList[k] && imgList[k].trim().startsWith('http')) {
+                    imageContent += '<img src="' + imgList[k] + '" alt="' + p.name + '" onerror="this.style.display=\'none\';">';
+                    imageCount++;
+                }
+            }
+        }
+        if (!imageContent) {
+            imageContent = p.icon;
+        }
+
+        var description = p.desc || p.description || "منتج عالي الجودة متوفر لدينا.";
+        
+        var indicatorHtml = "";
+        var navButtonsHtml = "";
+        var outBadgeHtml = outOfStock ? '<span style="position:absolute; top:12px; right:12px; background:rgba(220,38,38,0.95); color:#ffffff; padding:5px 12px; border-radius:8px; font-size:12px; font-weight:700; z-index:5; box-shadow:0 2px 8px rgba(0,0,0,0.2);">🚫 نفذت الكمية</span>' : '';
+
+        if (imageCount > 1) {
+            indicatorHtml = '<div class="img-indicator"> اسحب لعرض الصور </div>';
+            navButtonsHtml = '<button class="slider-btn prev" onclick="scrollGallery(1)">❯</button>' +
+                             '<button class="slider-btn next" onclick="scrollGallery(-1)">❮</button>';
+        }
+
+        var html = '<div class="detail-card">' +
+            '<div style="position: relative; margin-bottom: 12px;">' +
+                outBadgeHtml +
+                '<div class="detail-img-box" id="detailImgBox">' + imageContent + '</div>' +
+                navButtonsHtml +
+                indicatorHtml +
+            '</div>' +
+            '<span class="brand-tag">' + p.brand + '</span>' +
+            '<h2 style="color:#0f172a; margin:8px 0; font-size:18px;">' + p.name + '</h2>' +
+            '<div id="detailPriceDisplay" style="color:#0f172a; font-size:18px; font-weight:800;">' + initialPrice.toLocaleString() + ' د.ع</div>' +
+            '<div id="detailVariantsBox"></div>' +
+            '<div class="detail-desc-box">' +
+                '<h3>تفاصيل ومعلومات المنتج:</h3>' +
+                '<p>' + description + '</p>' +
+            '</div>' +
+            '<div id="detailQtyBox"></div>' +
+        '</div>';
+
+        document.getElementById('productDetailContent').innerHTML = html;
+        renderDetailVariants(p);
+        renderDetailQtyControls(p.id);
+    }
+
+    function renderDetailQtyControls(id) {
+        var p = getProductById(id);
+        var outOfStock = isProductOutOfStock(p) || isAllVariantsOutOfStock(p);
+        var sel = getSelectedVariantDetails(p);
+        var cartKey = sel.cartKey;
+        var safeKeyAttr = escapeStoreHtml(JSON.stringify(cartKey));
+        var qty = cart[cartKey] || 0;
+        var box = document.getElementById('detailQtyBox');
+        if (!box) return;
+
+        var html = '<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">';
+
+        if (outOfStock || !sel.valid) {
+            html += '<div style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:12px; border-radius:10px; text-align:center; font-weight:700; font-size:14px;">🚫 نفذت الكمية — هذا المنتج غير متوفر حالياً</div>';
+            html += '<button onclick="openShopPage()" style="width: 100%; padding: 12px; background: #0f172a; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); transition: all 0.2s ease;">🏠 الصفحة الرئيسية</button>';
+            html += '</div>';
+            box.innerHTML = html;
+            return;
+        }
+
+        html += '<div class="qty-controls" style="padding: 8px 12px;">';
+        if (qty > 0) {
+            html += '<button class="btn-qty btn-minus" style="width:40px; height:40px; font-size:20px;" onclick="changeQty(' + safeKeyAttr + ', -1)">-</button>' +
+                    '<span class="qty-number" style="font-size:18px;">' + qty + '</span>' +
+                    '<button class="btn-qty btn-plus" style="width:40px; height:40px; font-size:20px;" onclick="changeQty(' + safeKeyAttr + ', 1)">+</button>';
+        } else {
+            html += '<button class="btn-qty btn-plus" style="height:42px; font-size:15px;" onclick="changeQty(' + safeKeyAttr + ', 1)">+ إضافة للسلة</button>';
+        }
+        html += '</div>';
+
+        html += '<button onclick="buyNowProduct(' + safeKeyAttr + ')" style="width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); transition: all 0.2s ease;">⚡ شراء الآن</button>';
+        html += '<button onclick="openShopPage()" style="width: 100%; padding: 12px; background: #0f172a; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); transition: all 0.2s ease;">🏠 الصفحة الرئيسية</button>';
+        html += '</div>';
+        
+        box.innerHTML = html;
+    }
+
+    async function buyNowProduct(id) {
+        var key = String(id);
+        var baseId = getBaseProductIdFromCartKey(key);
+        var p = getProductById(baseId);
+        if (isProductOutOfStock(p) || isAllVariantsOutOfStock(p)) {
+            await customAlert('عذراً، نفذت كمية هذا المنتج حالياً.');
+            return;
+        }
+        var currentQty = cart[key] || 0;
+        if (currentQty <= 0) {
+            cart[key] = 1;
+            saveCartToStorage();
+            updateBadge();
+        }
+        openCartPage();
+    }
+
+    var addCartToastTimer = null;
+    function showAddToCartToast(p, key) {
+        var existing = document.getElementById("addToCartToast");
+        if (existing) existing.remove();
+        if (addCartToastTimer) clearTimeout(addCartToastTimer);
+
+        var toast = document.createElement("div");
+        toast.id = "addToCartToast";
+        toast.innerText = "✅ تم إضافة المنتج الى السلة بنجاح";
+        toast.style.cssText = "position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:rgba(15,23,42,0.96); color:#ffffff; border:1px solid #16a34a; padding:9px 16px; border-radius:10px; font-size:12px; font-weight:700; z-index:999999; box-shadow:0 4px 16px rgba(0,0,0,0.28); width:max-content; max-width:92vw; text-align:center; line-height:1.4; direction:rtl;";
+
+        document.body.appendChild(toast);
+
+        addCartToastTimer = setTimeout(function() {
+            if (toast && toast.parentNode) toast.remove();
+        }, 3000);
+    }
+
+    async function changeQty(id, delta) {
+        var key = String(id);
+        var baseId = getBaseProductIdFromCartKey(key);
+        var p = getProductById(baseId);
+        if (delta > 0 && (isProductOutOfStock(p) || isAllVariantsOutOfStock(p))) {
+            await customAlert('عذراً، نفذت كمية هذا المنتج حالياً.');
+            return;
+        }
+        var currentQty = cart[key] || 0;
+        var newQty = currentQty + delta;
+
+        if (newQty <= 0) {
+            delete cart[key];
+        } else {
+            cart[key] = newQty;
+        }
+
+        saveCartToStorage();
+
+        renderProducts();
+        
+        if (!document.getElementById('productDetailPage').classList.contains('hidden') && currentDetailId == baseId) {
+            renderDetailQtyControls(baseId);
+        }
+
+        if (!document.getElementById('cartPage').classList.contains('hidden')) {
+            renderCartItems();
+        } else if (delta > 0) {
+            showAddToCartToast(p, key);
+        }
+    }
+
+    function updateBadge() {
+        var totalItems = 0;
+        for (var id in cart) { totalItems += cart[id]; }
+        var mainBadge = document.getElementById('cartBadgeCount');
+        if (mainBadge) mainBadge.innerText = totalItems;
+        var detailBadge = document.getElementById('detailCartBadgeCount');
+        if (detailBadge) detailBadge.innerText = totalItems;
+    }
+
+    function openCartPage() {
+        hideSearchBox();
+        document.getElementById('shopPage').classList.add('hidden');
+        document.getElementById('productDetailPage').classList.add('hidden');
+        document.getElementById('cartPage').classList.remove('hidden');
+        window.scrollTo(0, 0);
+
+        document.getElementById('custName').value = localStorage.getItem('cust_name') || '';
+        document.getElementById('custPhone').value = localStorage.getItem('cust_phone') || '';
+        document.getElementById('custAddress').value = localStorage.getItem('cust_address') || '';
+
+        fetchCouponsFromSheet();
+        renderCartItems();
+    }
+
+    function openShopPage() {
+        hideSearchBox();
+        document.getElementById('cartPage').classList.add('hidden');
+        document.getElementById('productDetailPage').classList.add('hidden');
+        document.getElementById('shopPage').classList.remove('hidden');
+        renderProducts();
+        initSlideshow();
+        window.scrollTo(0, 0);
+    }
+
+    function renderCartItems() {
+        var listContainer = document.getElementById('cartItemsList');
+        var html = "";
+        var subTotal = 0;
+        var itemCount = 0;
+
+        for (var id in cart) {
+            var qty = cart[id];
+            var baseId = getBaseProductIdFromCartKey(id);
+            var p = getProductById(baseId);
+            if (p) {
+                itemCount++;
+                var unitPrice = getCartItemUnitPrice(p, id);
+                var variantText = getVariantTextFromCartKey(id);
+                var itemTotal = unitPrice * qty;
+                subTotal += itemTotal;
+                var safeKeyAttr = escapeStoreHtml(JSON.stringify(String(id)));
+                var variantBadgeHtml = variantText ? '<div class="cart-item-variant">🎛️ ' + escapeStoreHtml(variantText) + '</div>' : '';
+
+                html += '<div class="cart-item">' +
+                    '<div>' +
+                        '<div class="cart-item-title">' + p.name + '</div>' +
+                        variantBadgeHtml +
+                        '<div class="cart-item-price">' + unitPrice.toLocaleString() + ' د.ع × ' + qty + ' = ' + itemTotal.toLocaleString() + ' د.ع</div>' +
+                    '</div>' +
+                    '<div class="qty-controls">' +
+                        '<button class="btn-qty btn-minus" onclick="changeQty(' + safeKeyAttr + ', -1)">-</button>' +
+                        '<span class="qty-number">' + qty + '</span>' +
+                        '<button class="btn-qty btn-plus" style="width:30px;" onclick="changeQty(' + safeKeyAttr + ', 1)">+</button>' +
+                    '</div>' +
+                '</div>';
+            }
+        }
+
+        if (itemCount === 0) {
+            listContainer.innerHTML = '<div style="text-align:center; padding:30px;"><p style="color:#64748b; margin-bottom:15px;">السلة فارغة حالياً</p><button onclick="openShopPage()" style="background: #0f172a; color: white; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;">تصفح المتجر</button></div>';
+            document.getElementById('cartSummarySection').style.display = 'none';
+            appliedCoupon = null;
+            var couponInput = document.getElementById("couponInput");
+            if (couponInput) couponInput.value = "";
+            var couponStatusMsg = document.getElementById("couponStatusMsg");
+            if (couponStatusMsg) couponStatusMsg.style.display = "none";
+        } else {
+            listContainer.innerHTML = html;
+            document.getElementById('cartSummarySection').style.display = 'block';
+
+            var discountAmount = 0;
+            if (appliedCoupon && appliedCoupon.discount) {
+                if (appliedCoupon.minAmount !== undefined && appliedCoupon.minAmount !== null && appliedCoupon.minAmount !== "" && !isNaN(Number(appliedCoupon.minAmount))) {
+                    if (subTotal < Number(appliedCoupon.minAmount)) {
+                        var minAmtVal = Number(appliedCoupon.minAmount);
+                        appliedCoupon = null;
+                        var couponInput = document.getElementById("couponInput");
+                        if (couponInput) couponInput.value = "";
+                        var couponStatusMsg = document.getElementById("couponStatusMsg");
+                        if (couponStatusMsg) {
+                            couponStatusMsg.style.display = "block";
+                            couponStatusMsg.style.color = "#ef4444";
+                            couponStatusMsg.innerText = "❌ تم إلغاء كود الخصم لعدم الوصول إلى الحد الأدنى للمبلغ (" + minAmtVal.toLocaleString() + " د.ع)";
+                        }
+                    }
+                }
+
+                if (appliedCoupon && appliedCoupon.discount) {
+                    discountAmount = Math.round((subTotal * appliedCoupon.discount) / 100);
+                }
+            }
+
+            var regionSelect = document.getElementById("regionSelect");
+            var deliveryFee = 0;
+            if (regionSelect && regionSelect.selectedIndex > 0) {
+                deliveryFee = Number(regionSelect.options[regionSelect.selectedIndex].getAttribute("data-price")) || 0;
+            }
+
+            var finalTotal = subTotal - discountAmount + deliveryFee;
+
+            var totalBox = document.getElementById('cartGrandTotalBox');
+            if (totalBox) {
+                var htmlContent = '<span>المبلغ الإجمالي:</span><div style="text-align:left;">';
+                
+                if (discountAmount > 0) {
+                    htmlContent += '<span style="text-decoration:line-through; color:#94a3b8; font-size:12px; margin-left:6px;">' + subTotal.toLocaleString() + ' د.ع</span>';
+                }
+                
+                htmlContent += '<span style="color:#16a34a; font-size: 16px;">' + finalTotal.toLocaleString() + ' د.ع</span>';
+                
+                if (discountAmount > 0) {
+                    htmlContent += '<div style="font-size:11px; color:#16a34a; font-weight:normal;">(خصم ' + appliedCoupon.discount + '%: -' + discountAmount.toLocaleString() + ' د.ع)</div>';
+                }
+                if (deliveryFee > 0) {
+                    htmlContent += '<div style="font-size:11px; color:#0f172a; font-weight:bold;">(متضمن أجور التوصيل: +' + deliveryFee.toLocaleString() + ' د.ع)</div>';
+                }
+                
+                htmlContent += '</div>';
+                totalBox.innerHTML = htmlContent;
+            }
+        }
+    }
+
+    function getProductById(id) {
+        for (var i = 0; i < products.length; i++) {
+            if (products[i].id == id) return products[i];
+        }
+        return null;
+    }
+
+    async function sendOrderToWhatsApp() {
+        var name = document.getElementById('custName').value.trim();
+        var phone = document.getElementById('custPhone').value.trim();
+        var address = document.getElementById('custAddress').value.trim();
+
+        var regionSelect = document.getElementById("regionSelect");
+        if (!regionSelect || regionSelect.value === "") {
+            await customAlert('يرجى اختيار المحافظة / المنطقة أولاً لتحديد أجرة التوصيل');
+            return;
+        }
+        var deliveryFee = Number(regionSelect.options[regionSelect.selectedIndex].getAttribute("data-price")) || 0;
+        var regionName = regionSelect.value;
+
+        if (Object.keys(cart).length === 0) {
+            await customAlert('السلة فارغة!');
+            return;
+        }
+        if (!name || !phone || !address) {
+            await customAlert('يرجى ملء جميع الحقول المطلوبة');
+            return;
+        }
+
+        localStorage.setItem('cust_name', name);
+        localStorage.setItem('cust_phone', phone);
+        localStorage.setItem('cust_address', address);
+
+        var itemsSummary = "";
+        var subTotal = 0;
+        for (var id in cart) {
+            var baseId = getBaseProductIdFromCartKey(id);
+            var p = getProductById(baseId);
+            if (p) {
+                var unitPrice = getCartItemUnitPrice(p, id);
+                var variantText = getVariantTextFromCartKey(id);
+                var itemTotal = unitPrice * cart[id];
+                subTotal += itemTotal;
+                if (variantText) {
+                    itemsSummary += "[#" + p.id + "] " + p.name + " (" + variantText + " - " + cart[id] + "x), ";
+                } else {
+                    itemsSummary += "[#" + p.id + "] " + p.name + " (" + cart[id] + "x), ";
+                }
+            }
+        }
+        if (itemsSummary.endsWith(", ")) {
+            itemsSummary = itemsSummary.slice(0, -2);
+        }
+
+        var discountVal = (appliedCoupon && appliedCoupon.discount) ? appliedCoupon.discount + "%" : "0%";
+        var discountAmount = 0;
+        if (appliedCoupon && appliedCoupon.discount) {
+            discountAmount = Math.round((subTotal * appliedCoupon.discount) / 100);
+        }
+        
+        var finalTotal = subTotal - discountAmount + deliveryFee;
+        var fullAddress = address + " (المنطقة: " + regionName + " - توصيل: " + deliveryFee + " د.ع)";
+        var invoiceNo = "INV-" + Math.floor(100000 + Math.random() * 900000);
+
+        fetch(SHEET_API_URL, {
+            method: "POST",
+            body: JSON.stringify({
+                action: "recordOrder",
+                invoiceNo: invoiceNo,
+                name: name,
+                phone: phone,
+                address: fullAddress,
+                items: itemsSummary,
+                discount: discountVal,
+                total: finalTotal
+            })
+        }).catch(function(err) { console.log(err); });
+
+        if (appliedCoupon) {
+            var couponUses = JSON.parse(localStorage.getItem('coupon_uses') || '{}');
+            couponUses[appliedCoupon.code] = (couponUses[appliedCoupon.code] || 0) + 1;
+            localStorage.setItem('coupon_uses', JSON.stringify(couponUses));
+        }
+
+        cart = {};
+        saveCartToStorage();
+        updateBadge();
+
+        appliedCoupon = null;
+        var couponInput = document.getElementById("couponInput");
+        if (couponInput) couponInput.value = "";
+        var couponStatusMsg = document.getElementById("couponStatusMsg");
+        if (couponStatusMsg) couponStatusMsg.style.display = "none";
+
+        renderCartItems();
+
+        var msg = "مرحباً متجر كوزمتك 🛍️\n";
+        msg += "لقد قمت بإتمام طلب جديد بنجاح.\n";
+        msg += "رقم الفاتورة الخاص بي هو: *" + invoiceNo + "*\n";
+        msg += "يرجى متابعة الطلب. شكراً لكم! 🙏";
+
+        window.open("https://wa.me/" + PHARMACY_WA + "?text=" + encodeURIComponent(msg), '_blank');
+    }
+    loadCartFromStorage();
+    initStoreData();
+    fetchCouponsFromSheet();
+</script>
+<script>
+(function() {
+    var isStorePopState = false;
+    var storeExitConfirmPending = false;
+
+    function showStoreBackToast(text) {
+        var existing = document.getElementById("storeBackToast");
+        if (existing) existing.remove();
+
+        var toast = document.createElement("div");
+        toast.id = "storeBackToast";
+        toast.innerText = text;
+        toast.style.cssText = "position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:rgba(15,23,42,0.95); color:#fff; padding:10px 18px; border-radius:25px; font-size:13px; font-weight:700; z-index:999999; box-shadow:0 4px 15px rgba(0,0,0,0.25); white-space:nowrap;";
+        document.body.appendChild(toast);
+
+        setTimeout(function() {
+            if (toast && toast.parentNode) toast.remove();
+        }, 2000);
+    }
+
+    function isSameStoreState(a, b) {
+        if (!a || !b) return false;
+        return a.storeView === b.storeView &&
+               a.productId === b.productId &&
+               a.category === b.category &&
+               a.brand === b.brand;
+    }
+
+    function pushStoreState(stateObj) {
+        if (isStorePopState) return;
+        if (isSameStoreState(history.state, stateObj)) return;
+
+        if (history.state && history.state.storeView === "search" && stateObj.storeView !== "search") {
+            history.replaceState(stateObj, "");
+        } else {
+            history.pushState(stateObj, "");
+        }
+    }
+
+    history.replaceState({ storeView: "root" }, "");
+    history.pushState({ storeView: "home" }, "");
+
+    var origOpenProductDetail = window.openProductDetail;
+    window.openProductDetail = function(id) {
+        if (typeof origOpenProductDetail === "function") origOpenProductDetail(id);
+        pushStoreState({ storeView: "detail", productId: id });
+    };
+
+    var origOpenCartPage = window.openCartPage;
+    window.openCartPage = function() {
+        if (typeof origOpenCartPage === "function") origOpenCartPage();
+        pushStoreState({ storeView: "cart" });
+    };
+
+    var origOpenShopPage = window.openShopPage;
+    window.openShopPage = function() {
+        if (typeof origOpenShopPage === "function") origOpenShopPage();
+        if (activeCategory !== "الرئيسية" || activeBrand) {
+            pushStoreState({ storeView: "filter", category: activeCategory, brand: activeBrand });
+        } else {
+            pushStoreState({ storeView: "home" });
+        }
+    };
+
+    var origSelectCategory = window.selectCategory;
+    window.selectCategory = function(cat) {
+        if (typeof origSelectCategory === "function") origSelectCategory(cat);
+        if (cat === "الرئيسية") {
+            pushStoreState({ storeView: "home" });
+        } else {
+            pushStoreState({ storeView: "filter", category: cat, brand: null });
+        }
+    };
+
+    var origFilterByBrand = window.filterByBrand;
+    window.filterByBrand = function(brandName) {
+        if (typeof origFilterByBrand === "function") origFilterByBrand(brandName);
+        pushStoreState({ storeView: "filter", category: "الرئيسية", brand: brandName });
+    };
+
+    var origResetToHome = window.resetToHome;
+    window.resetToHome = function() {
+        if (typeof origResetToHome === "function") origResetToHome();
+        pushStoreState({ storeView: "home" });
+    };
+
+    var origToggleSearchBox = window.toggleSearchBox;
+    window.toggleSearchBox = function() {
+        if (typeof origToggleSearchBox === "function") origToggleSearchBox();
+        var box = document.getElementById("searchContainerBox");
+        if (box && !box.classList.contains("hidden")) {
+            pushStoreState({ storeView: "search" });
+        }
+    };
+
+    var origHideSearchBox = window.hideSearchBox;
+    window.hideSearchBox = function() {
+        if (typeof origHideSearchBox === "function") origHideSearchBox();
+        if (!isStorePopState && history.state && history.state.storeView === "search") {
+            if (activeCategory !== "الرئيسية" || activeBrand) {
+                history.replaceState({ storeView: "filter", category: activeCategory, brand: activeBrand }, "");
+            } else {
+                history.replaceState({ storeView: "home" }, "");
+            }
+        }
+    };
+
+    window.addEventListener("popstate", function(event) {
+        var state = event.state;
+        isStorePopState = true;
+
+        if (state && state.storeView === "detail") {
+            if (typeof origOpenProductDetail === "function") origOpenProductDetail(state.productId);
+            isStorePopState = false;
+            return;
+        }
+
+        if (state && state.storeView === "cart") {
+            if (typeof origOpenCartPage === "function") origOpenCartPage();
+            isStorePopState = false;
+            return;
+        }
+
+        if (state && state.storeView === "filter") {
+            document.getElementById("cartPage").classList.add("hidden");
+            document.getElementById("productDetailPage").classList.add("hidden");
+            document.getElementById("shopPage").classList.remove("hidden");
+            if (state.brand) {
+                if (typeof origFilterByBrand === "function") origFilterByBrand(state.brand);
+            } else {
+                var input = document.getElementById("searchInput");
+                if (input) input.value = "";
+                if (typeof origHideSearchBox === "function") origHideSearchBox();
+                if (typeof origSelectCategory === "function") origSelectCategory(state.category || "الرئيسية");
+            }
+            isStorePopState = false;
+            return;
+        }
+
+        if (state && state.storeView === "home") {
+            var searchInput = document.getElementById("searchInput");
+            if (searchInput) searchInput.value = "";
+            if (typeof origHideSearchBox === "function") origHideSearchBox();
+            if (activeCategory !== "الرئيسية" || activeBrand || searchQuery !== "") {
+                if (typeof origResetToHome === "function") origResetToHome();
+            } else {
+                if (typeof origOpenShopPage === "function") origOpenShopPage();
+            }
+            isStorePopState = false;
+            return;
+        }
+
+        var isSubPageOpen = !document.getElementById("productDetailPage").classList.contains("hidden") ||
+                            !document.getElementById("cartPage").classList.contains("hidden");
+        var searchBox = document.getElementById("searchContainerBox");
+        var isSearchOpen = searchBox && !searchBox.classList.contains("hidden");
+
+        if (isSubPageOpen || isSearchOpen || activeCategory !== "الرئيسية" || activeBrand || searchQuery !== "") {
+            var inp = document.getElementById("searchInput");
+            if (inp) inp.value = "";
+            if (typeof origHideSearchBox === "function") origHideSearchBox();
+            if (typeof origResetToHome === "function") origResetToHome();
+            if (typeof origOpenShopPage === "function") origOpenShopPage();
+            isStorePopState = false;
+            history.pushState({ storeView: "home" }, "");
+            return;
+        }
+
+        isStorePopState = false;
+        if (!storeExitConfirmPending) {
+            storeExitConfirmPending = true;
+            showStoreBackToast("اضغط زر الرجوع مرة أخرى للخروج من المتجر");
+            history.pushState({ storeView: "home" }, "");
+            setTimeout(function() { storeExitConfirmPending = false; }, 2000);
+        } else {
+            history.back();
+        }
+    });
+})();
+</script>
 </body>
 </html>
