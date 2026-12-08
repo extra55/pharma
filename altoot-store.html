@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -599,17 +599,19 @@
         }
         .cart-header h2 { font-size: 18px; font-weight: 800; color: #0f172a; }
         .btn-back { 
-            background: #800000; 
+            background: #334155; 
             color: #ffffff; 
-            border: 1px solid #600000; 
-            padding: 6px 14px; 
-            border-radius: 8px; 
+            border: 1px solid #1e293b; 
+            padding: 7px 14px; 
+            border-radius: 10px; 
             cursor: pointer; 
             font-size: 12px; 
             font-weight: 700; 
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
             transition: all 0.2s ease; 
         }
-        .btn-back:hover { background: #600000; }
+        .btn-back:hover { background: #1e293b; }
+        .btn-back:active { transform: scale(0.96); }
 
         .cart-item { 
             background: #ffffff; 
@@ -684,19 +686,87 @@
 
         .footer { 
             width: 100%; 
-            background: #ffffff; 
+            background: #0f172a; 
+            color: #e2e8f0; 
             text-align: center; 
-            padding: 10px 0; 
-            color: #64748b; 
-            font-size: 10px; 
-            border-top: 1px solid #e2e8f0; 
-            direction: ltr; 
-            letter-spacing: 0.5px;
-            font-weight: 500;
-            margin-top: auto;
-            border-radius: 10px;
+            padding: 22px 16px; 
+            margin-top: 28px; 
+            border-radius: 14px; 
+            border: 1px solid #1e293b; 
+            direction: rtl; 
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
         }
-
+        .footer-store-name {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+        .footer-trust-badges {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-bottom: 14px;
+            font-weight: 500;
+        }
+        .footer-social-wrap {
+            margin-bottom: 14px;
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .footer-social-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .footer-social-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+        .footer-wa-btn {
+            background: #16a34a;
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.3);
+        }
+        .footer-ig-btn {
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 2px 8px rgba(220, 39, 67, 0.3);
+        }
+        .footer-fb-btn {
+            background: #1877f2;
+            box-shadow: 0 2px 8px rgba(24, 119, 242, 0.3);
+        }
+        .footer-tt-btn {
+            background: #000000;
+            border: 1px solid #334155;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+        .footer-copyright {
+            color: #94a3b8;
+            font-size: 11px;
+            margin-bottom: 12px;
+        }
+        .footer-dev-credit {
+            border-top: 1px solid #1e293b;
+            padding-top: 12px;
+            font-size: 11px;
+            color: #64748b;
+        }
+        .footer-dev-credit a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 700;
+        }
         .variant-group-box { margin: 12px 0; }
         .variant-group-label { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 8px; display: block; }
         .variant-group-label span { color: #0369a1; font-weight: 800; }
@@ -805,7 +875,7 @@
     
     <div style="position: sticky; top: 0; background: #f8fafc; z-index: 1000; padding-top: 2px; margin: -12px -12px 10px -12px; padding-left: 12px; padding-right: 12px;">
         <div class="header">
-            <div id="storeHeaderIdentityContainer" style="flex: 1; min-width: 0; margin-left: 12px;"></div>
+            <div id="storeHeaderIdentityContainer" onclick="resetToHome()" style="flex: 1; min-width: 0; margin-left: 12px; cursor: pointer;" title="العودة للرئيسية"></div>
             <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
                 <button onclick="toggleSearchBox()" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; width: 38px; height: 38px; border-radius: 10px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); transition: all 0.2s;" title="بحث">🔍</button>
                 <button class="cart-icon-btn" onclick="openCartPage()">
@@ -838,11 +908,44 @@
 
     <div id="productsGrid" style="flex: 1;"></div>
 
-    <div class="footer">
-        <a href="#" target="_blank" style="color: inherit; text-decoration: none;">Designed by VIWCOD Company</a>
-    </div>
-</div>
+    <footer class="footer">
+        <div id="footerStoreName" class="footer-store-name">متجر كوزمتك</div>
 
+        <div class="footer-trust-badges">
+            🚚 توصيل سريع لجميع المحافظات &nbsp;|&nbsp; 💵 الدفع عند الاستلام
+        </div>
+
+        <div id="footerSocialWrap" class="footer-social-wrap">
+            <a id="footerWhatsappLink" href="#" target="_blank" class="footer-social-btn footer-wa-btn">
+                <svg width="15" height="15" viewBox="6 6 12 12" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>واتساب</span>
+            </a>
+            <a id="footerInstagramLink" href="#" target="_blank" class="footer-social-btn footer-ig-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>إنستغرام</span>
+            </a>
+            <a id="footerFacebookLink" href="#" target="_blank" class="footer-social-btn footer-fb-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                <span>فيسبوك</span>
+            </a>
+            <a id="footerTikTokLink" href="#" target="_blank" class="footer-social-btn footer-tt-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                <span>تيك توك</span>
+            </a>
+        </div>
+
+        <div class="footer-copyright">
+            © <span id="footerYear">2026</span> <span id="footerCopyrightName">متجر كوزمتك</span>. جميع الحقوق محفوظة.
+        </div>
+
+        <div class="footer-dev-credit">
+            تصميم وتطوير 
+            <a href="https://wa.me/9647803342472?text=مرحباً،%20أرغب%20بامتلاك%20متجر%20إلكتروني%20مشابه" target="_blank">
+                Eng. Amjed
+            </a>
+        </div>
+    </footer>
+</div>
 <div id="productDetailPage" class="page hidden">
     <div class="cart-header">
         <h2>تفاصيل المنتج 📦</h2>
@@ -953,7 +1056,7 @@ function customAlert(message) {
     }
     
     var SHEET_API_URL = "https://script.google.com/macros/s/AKfycbysosEJcavjTjUQwXTar_v29Fv5MEanqkQDEDyTzdHyclNLpQZKRJ8fVSpcc69VLMmJuw/exec"; 
-    var PHARMACY_WA = "9647803342472";
+    var PHARMACY_WA = localStorage.getItem('cached_store_wa') || "";
 
     var products = [];
     var categories = ["الرئيسية"];
@@ -1413,11 +1516,11 @@ function customAlert(message) {
 
         try {
             var [settingsRes, productsRes, catRes, regionsRes] = await Promise.all([
-                fetch(SHEET_API_URL + "?action=getSettings").then(r => r.json()).catch(() => null),
-                fetch(SHEET_API_URL).then(r => r.json()).catch(() => []),
-                fetch(SHEET_API_URL + "?action=getCategories").then(r => r.json()).catch(() => []),
-                fetch(SHEET_API_URL + "?action=getRegions").then(r => r.json()).catch(() => [])
-            ]);
+    fetch(SHEET_API_URL + "?action=getSettings").then(r => r.json()).catch(() => null),
+    fetch(SHEET_API_URL + "?action=getProducts").then(r => r.json()).catch(() => []),
+    fetch(SHEET_API_URL + "?action=getCategories").then(r => r.json()).catch(() => []),
+    fetch(SHEET_API_URL + "?action=getRegions").then(r => r.json()).catch(() => [])
+]);
 
             if (settingsRes) {
                 globalStoreSettings.headerMode = settingsRes.headerMode || "text";
@@ -1428,12 +1531,18 @@ function customAlert(message) {
                 globalStoreSettings.promoBannerCategory = settingsRes.promoBannerCategory || "";
 
                 if (settingsRes.storeWhatsApp && String(settingsRes.storeWhatsApp).trim() !== "") {
-                    PHARMACY_WA = String(settingsRes.storeWhatsApp).trim();
+                    PHARMACY_WA = String(settingsRes.storeWhatsApp).replace(/\D/g, "");
+                    localStorage.setItem('cached_store_wa', PHARMACY_WA);
+                } else {
+                    PHARMACY_WA = "";
+                    localStorage.removeItem('cached_store_wa');
                 }
 
                 slideshowSettings.hideSlideshow = !!settingsRes.hideSlideshow;
                 slideshowSettings.speedSeconds = Number(settingsRes.slideshowSpeed) || 4;
                 slideshowSettings.categories = Array.isArray(settingsRes.slideshowCategories) ? settingsRes.slideshowCategories : [];
+
+                renderStoreFooter(settingsRes);
             }
 
             if (settingsRes && settingsRes.status === "expired") {
@@ -1464,7 +1573,7 @@ function customAlert(message) {
             for (var cartId in cart) {
                 var baseId = getBaseProductIdFromCartKey(cartId);
                 var prodItem = getProductById(baseId);
-                if (prodItem && (isProductOutOfStock(prodItem) || isAllVariantsOutOfStock(prodItem))) {
+                if (!prodItem || isProductOutOfStock(prodItem) || isAllVariantsOutOfStock(prodItem)) {
                     delete cart[cartId];
                     cartChanged = true;
                 }
@@ -1496,7 +1605,7 @@ function customAlert(message) {
             container.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">تعذر تحميل المتجر، تأكد من اتصال الإنترنت.</p>';
         }
     }
-
+    
     function renderStoreIdentity() {
         var container = document.getElementById("storeHeaderIdentityContainer");
         if (!container) return;
@@ -1508,6 +1617,82 @@ function customAlert(message) {
                 <h1>${globalStoreSettings.storeTitle || ""}</h1>
                 <p>${globalStoreSettings.storeSubtitle || ""}</p>
             `;
+        }
+    }
+
+    function formatSocialHref(url, platform) {
+        var val = String(url || "").trim();
+        if (!val) return "";
+        if (val.indexOf("http://") === 0 || val.indexOf("https://") === 0) return val;
+        if (val.indexOf("www.") === 0 || val.indexOf(".com") !== -1 || val.indexOf(".me") !== -1 || val.indexOf(".tv") !== -1) {
+            return "https://" + val;
+        }
+        var cleanUser = val.replace(/^@/, "");
+        if (platform === "instagram") return "https://instagram.com/" + cleanUser;
+        if (platform === "facebook") return "https://facebook.com/" + cleanUser;
+        if (platform === "tiktok") return "https://tiktok.com/@" + cleanUser;
+        return val;
+    }
+
+    function renderStoreFooter(settings) {
+        var yearEl = document.getElementById("footerYear");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        var storeName = (settings && settings.storeTitle && String(settings.storeTitle).trim() !== "")
+            ? String(settings.storeTitle).trim()
+            : (globalStoreSettings.storeTitle || "متجر كوزمتك");
+
+        var nameEl = document.getElementById("footerStoreName");
+        if (nameEl) nameEl.textContent = storeName;
+
+        var copyNameEl = document.getElementById("footerCopyrightName");
+        if (copyNameEl) copyNameEl.textContent = storeName;
+
+        var socialWrap = document.getElementById("footerSocialWrap");
+        var hasAnySocial = false;
+
+        var waLink = document.getElementById("footerWhatsappLink");
+        if (waLink && settings && settings.storeWhatsApp && String(settings.storeWhatsApp).trim() !== "") {
+            var cleanPhone = String(settings.storeWhatsApp).replace(/\D/g, "");
+            if (cleanPhone) {
+                waLink.href = "https://wa.me/" + cleanPhone;
+                waLink.style.display = "inline-flex";
+                hasAnySocial = true;
+            }
+        }
+
+        var igLink = document.getElementById("footerInstagramLink");
+        if (igLink && settings && settings.storeInstagram && String(settings.storeInstagram).trim() !== "") {
+            var igHref = formatSocialHref(settings.storeInstagram, "instagram");
+            if (igHref) {
+                igLink.href = igHref;
+                igLink.style.display = "inline-flex";
+                hasAnySocial = true;
+            }
+        }
+
+        var fbLink = document.getElementById("footerFacebookLink");
+        if (fbLink && settings && settings.storeFacebook && String(settings.storeFacebook).trim() !== "") {
+            var fbHref = formatSocialHref(settings.storeFacebook, "facebook");
+            if (fbHref) {
+                fbLink.href = fbHref;
+                fbLink.style.display = "inline-flex";
+                hasAnySocial = true;
+            }
+        }
+
+        var ttLink = document.getElementById("footerTikTokLink");
+        if (ttLink && settings && settings.storeTikTok && String(settings.storeTikTok).trim() !== "") {
+            var ttHref = formatSocialHref(settings.storeTikTok, "tiktok");
+            if (ttHref) {
+                ttLink.href = ttHref;
+                ttLink.style.display = "inline-flex";
+                hasAnySocial = true;
+            }
+        }
+
+        if (socialWrap && hasAnySocial) {
+            socialWrap.style.display = "flex";
         }
     }
 
@@ -1589,17 +1774,6 @@ function customAlert(message) {
         });
     }
 
-    function fetchCouponsFromSheet() {
-        fetch(SHEET_API_URL + "?action=getCoupons")
-            .then(function(response) { return response.json(); })
-            .then(function(data) {
-                allCoupons = Array.isArray(data) ? data : [];
-            })
-            .catch(function(err) {
-                console.log("Error fetching coupons:", err);
-            });
-    }
-
     async function applyCoupon() {
         var input = document.getElementById("couponInput");
         var msg = document.getElementById("couponStatusMsg");
@@ -1615,67 +1789,65 @@ function customAlert(message) {
             return;
         }
 
+        var subTotal = 0;
+        for (var id in cart) {
+            var p = getProductById(getBaseProductIdFromCartKey(id));
+            if (p) {
+                subTotal += getCartItemUnitPrice(p, id) * cart[id];
+            }
+        }
+
         msg.style.display = "block";
         msg.style.color = "#64748b";
         msg.innerText = "جارٍ التحقق من الكود...";
 
         try {
-            var res = await fetch(SHEET_API_URL + "?action=getCoupons");
-            var data = await res.json();
-            if (Array.isArray(data)) {
-                allCoupons = data;
-            }
-        } catch(e) {}
+            var res = await fetch(
+                SHEET_API_URL +
+                "?action=validateCoupon&code=" + encodeURIComponent(codeVal) +
+                "&subTotal=" + encodeURIComponent(subTotal)
+            );
+            var resData = await res.json();
 
-        var found = Array.isArray(allCoupons) ? allCoupons.find(c => String(c.code).trim().toUpperCase() === codeVal) : null;
-
-        if (found) {
-            var subTotal = 0;
-            for (var id in cart) {
-                var p = getProductById(getBaseProductIdFromCartKey(id));
-                if (p) {
-                    subTotal += getCartItemUnitPrice(p, id) * cart[id];
+            if (resData && resData.status === "success") {
+                if (resData.usageLimit !== undefined && resData.usageLimit !== null && resData.usageLimit !== "" && !isNaN(Number(resData.usageLimit))) {
+                    var couponUses = JSON.parse(localStorage.getItem('coupon_uses') || '{}');
+                    var usedCount = couponUses[resData.code] || 0;
+                    if (usedCount >= Number(resData.usageLimit)) {
+                        appliedCoupon = null;
+                        msg.style.display = "block";
+                        msg.style.color = "#ef4444";
+                        msg.innerText = "❌ عذراً، لقد استنفدت الحد الأقصى لاستخدام هذا الكود";
+                        renderCartItems();
+                        return;
+                    }
                 }
-            }
 
-            if (found.minAmount !== undefined && found.minAmount !== null && found.minAmount !== "" && !isNaN(Number(found.minAmount))) {
-                if (subTotal < Number(found.minAmount)) {
-                    appliedCoupon = null;
-                    msg.style.display = "block";
-                    msg.style.color = "#ef4444";
-                    msg.innerText = "❌ عذراً، الحد الأدنى لاستخدام هذا الكود هو " + Number(found.minAmount).toLocaleString() + " د.ع";
-                    renderCartItems();
-                    return;
-                }
+                appliedCoupon = {
+                    code: resData.code,
+                    discount: Number(resData.discount) || 0,
+                    minAmount: resData.minAmount,
+                    usageLimit: resData.usageLimit
+                };
+                msg.style.display = "block";
+                msg.style.color = "#16a34a";
+                msg.innerText = "✅ تم تطبيق كود الخصم بنجاح (" + appliedCoupon.discount + "%)";
+            } else {
+                appliedCoupon = null;
+                msg.style.display = "block";
+                msg.style.color = "#ef4444";
+                msg.innerText = (resData && resData.message) ? resData.message : "❌ كود الخصم غير صحيح أو غير فعال";
             }
-
-            if (found.usageLimit !== undefined && found.usageLimit !== null && found.usageLimit !== "" && !isNaN(Number(found.usageLimit))) {
-                var couponUses = JSON.parse(localStorage.getItem('coupon_uses') || '{}');
-                var usedCount = couponUses[found.code] || 0;
-                if (usedCount >= Number(found.usageLimit)) {
-                    appliedCoupon = null;
-                    msg.style.display = "block";
-                    msg.style.color = "#ef4444";
-                    msg.innerText = "❌ عذراً، لقد استنفدت الحد الأقصى لاستخدام هذا الكود";
-                    renderCartItems();
-                    return;
-                }
-            }
-
-            appliedCoupon = found;
-            msg.style.display = "block";
-            msg.style.color = "#16a34a";
-            msg.innerText = "✅ تم تطبيق كود الخصم بنجاح (" + found.discount + "%)";
-        } else {
+        } catch (e) {
             appliedCoupon = null;
             msg.style.display = "block";
             msg.style.color = "#ef4444";
-            msg.innerText = "❌ كود الخصم غير صحيح أو غير فعال";
+            msg.innerText = "❌ تعذر التحقق من الكود، تأكد من اتصال الإنترنت";
         }
 
         renderCartItems();
     }
-
+    
     function renderCategories() {
         var html = "";
         for (var i = 0; i < categories.length; i++) {
@@ -2080,7 +2252,6 @@ function customAlert(message) {
 
         if (outOfStock || !sel.valid) {
             html += '<div style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:12px; border-radius:10px; text-align:center; font-weight:700; font-size:14px;">🚫 نفذت الكمية — هذا المنتج غير متوفر حالياً</div>';
-            html += '<button onclick="openShopPage()" style="width: 100%; padding: 12px; background: #0f172a; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); transition: all 0.2s ease;">🏠 الصفحة الرئيسية</button>';
             html += '</div>';
             box.innerHTML = html;
             return;
@@ -2097,7 +2268,6 @@ function customAlert(message) {
         html += '</div>';
 
         html += '<button onclick="buyNowProduct(' + safeKeyAttr + ')" style="width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25); transition: all 0.2s ease;">⚡ شراء الآن</button>';
-        html += '<button onclick="openShopPage()" style="width: 100%; padding: 12px; background: #0f172a; color: white; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25); transition: all 0.2s ease;">🏠 الصفحة الرئيسية</button>';
         html += '</div>';
         
         box.innerHTML = html;
@@ -2172,7 +2342,12 @@ function customAlert(message) {
 
     function updateBadge() {
         var totalItems = 0;
-        for (var id in cart) { totalItems += cart[id]; }
+        for (var id in cart) {
+            var baseId = getBaseProductIdFromCartKey(id);
+            if (getProductById(baseId)) {
+                totalItems += cart[id];
+            }
+        }
         var mainBadge = document.getElementById('cartBadgeCount');
         if (mainBadge) mainBadge.innerText = totalItems;
         var detailBadge = document.getElementById('detailCartBadgeCount');
@@ -2190,7 +2365,6 @@ function customAlert(message) {
         document.getElementById('custPhone').value = localStorage.getItem('cust_phone') || '';
         document.getElementById('custAddress').value = localStorage.getItem('cust_address') || '';
 
-        fetchCouponsFromSheet();
         renderCartItems();
     }
 
@@ -2337,6 +2511,7 @@ function customAlert(message) {
         localStorage.setItem('cust_address', address);
 
         var itemsSummary = "";
+        var orderItems = [];
         var subTotal = 0;
         for (var id in cart) {
             var baseId = getBaseProductIdFromCartKey(id);
@@ -2346,6 +2521,11 @@ function customAlert(message) {
                 var variantText = getVariantTextFromCartKey(id);
                 var itemTotal = unitPrice * cart[id];
                 subTotal += itemTotal;
+                orderItems.push({
+                    id: p.id,
+                    variantText: variantText,
+                    qty: cart[id]
+                });
                 if (variantText) {
                     itemsSummary += "[#" + p.id + "] " + p.name + " (" + variantText + " - " + cart[id] + "x), ";
                 } else {
@@ -2357,6 +2537,7 @@ function customAlert(message) {
             itemsSummary = itemsSummary.slice(0, -2);
         }
 
+        var appliedCouponCode = (appliedCoupon && appliedCoupon.code) ? appliedCoupon.code : "";
         var discountVal = (appliedCoupon && appliedCoupon.discount) ? appliedCoupon.discount + "%" : "0%";
         var discountAmount = 0;
         if (appliedCoupon && appliedCoupon.discount) {
@@ -2375,10 +2556,17 @@ function customAlert(message) {
                 name: name,
                 phone: phone,
                 address: fullAddress,
+                regionName: regionName,
                 items: itemsSummary,
+                orderItems: orderItems,
+                couponCode: appliedCouponCode,
                 discount: discountVal,
                 total: finalTotal
             })
+        }).then(function(r) { return r.json(); }).then(function(resData) {
+            if (resData && resData.status === "error" && resData.message) {
+                customAlert(resData.message);
+            }
         }).catch(function(err) { console.log(err); });
 
         if (appliedCoupon) {
@@ -2399,16 +2587,20 @@ function customAlert(message) {
 
         renderCartItems();
 
-        var msg = "مرحباً صيدلية التوت 🛍️\n";
-        msg += "لقد قمت بإتمام طلب جديد بنجاح.\n";
-        msg += "رقم الفاتورة الخاص بي هو: *" + invoiceNo + "*\n";
-        msg += "يرجى متابعة الطلب. شكراً لكم! 🙏";
+        var cleanWa = String(PHARMACY_WA || "").replace(/\D/g, "");
+        if (cleanWa !== "") {
+            var msg = "مرحباً صيدلية التوت  🛍️\n";
+            msg += "لقد قمت بإتمام طلب جديد بنجاح.\n";
+            msg += "رقم الفاتورة الخاص بي هو: *" + invoiceNo + "*\n";
+            msg += "يرجى متابعة الطلب. شكراً لكم! 🙏";
 
-        window.open("https://wa.me/" + PHARMACY_WA + "?text=" + encodeURIComponent(msg), '_blank');
+            window.open("https://wa.me/" + cleanWa + "?text=" + encodeURIComponent(msg), '_blank');
+        } else {
+            await customAlert("✅ تم استلام طلبك بنجاح!\nرقم الفاتورة: " + invoiceNo + "\nسنتواصل معك قريباً.");
+        }
     }
     loadCartFromStorage();
     initStoreData();
-    fetchCouponsFromSheet();
 </script>
 <script>
 (function() {
