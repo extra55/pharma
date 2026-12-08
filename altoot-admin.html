@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -24,16 +24,12 @@ margin-bottom: 15px; }
         .nav-tabs { display: flex; gap: 6px; margin-bottom: 15px; background: #0f172a; padding: 5px; border-radius: 10px; flex-wrap: wrap; 
 
 transition: background 0.3s; }
-        .tab-btn { flex: 1; min-width: 95px; padding: 10px 5px; background: transparent; color: #94a3b8; border: none; border-radius: 8px; font-
-
-weight: bold; cursor: pointer; font-size: 12px; transition: 0.2s; text-align: center; }
+        .tab-btn { flex: 1; min-width: 95px; padding: 10px 5px; background: transparent; color: #94a3b8; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px; transition: 0.2s; text-align: center; }
         .tab-btn.active { background: #0284c7; color: #fff; }
 
         .form-group { margin-bottom: 15px; }
         label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; font-weight: bold; }
-        input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-
-
-size: 13px; outline: none; transition: border-color 0.2s, background 0.3s, color 0.3s; }
+        input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 13px; outline: none; transition: border-color 0.2s, background 0.3s, color 0.3s; }
         input:focus, textarea:focus, select:focus { border-color: #38bdf8; }
         
         .row-2 { display: flex; gap: 10px; }
@@ -43,9 +39,7 @@ size: 13px; outline: none; transition: border-color 0.2s, background 0.3s, color
 
 transition: background 0.3s; }
         .upload-box input[type="file"] { display: none; }
-        .upload-btn { background: #0284c7; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; display: inline-
-
-block; margin-top: 5px; }
+        .upload-btn { background: #0284c7; color: white; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; display: inline-block; margin-top: 5px; }
         .preview-img { max-width: 100%; height: 80px; object-fit: contain; margin-top: 8px; border-radius: 6px; display: none; margin-left: auto; 
 
 margin-right: auto; }
@@ -403,8 +397,182 @@ body.light-mode .variant-group-card { background: #ffffff; border-color: #cbd5e1
         #loginPass {
             -webkit-text-security: disc;
         }
-    </style>
-        
+
+       /* ================= تنسيقات الصفحة الرئيسية (KPI + التنبيهات + الاختصارات) ================= */
+.home-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+}
+@media (min-width: 769px) {
+    .home-kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+.home-kpi-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 12px;
+    transition: transform 0.18s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.home-kpi-card.clickable {
+    cursor: pointer;
+}
+.home-kpi-card.clickable:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+}
+.home-kpi-card.kpi-alert-pending {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: #f59e0b;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.18);
+}
+.home-kpi-card.kpi-alert-danger {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: #ef4444;
+}
+.kpi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+.kpi-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #94a3b8;
+}
+.kpi-icon {
+    font-size: 18px;
+}
+.kpi-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #f8fafc;
+    margin-bottom: 5px;
+    line-height: 1.3;
+}
+.kpi-sub {
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+/* شريط تنبيهات الحالة */
+.home-alerts-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.home-alert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+.home-alert-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid #f59e0b;
+    color: #fde68a;
+}
+.home-alert-danger {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid #ef4444;
+    color: #fecaca;
+}
+.home-alert-btn {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.home-alert-warning .home-alert-btn {
+    background: #f59e0b;
+    color: #0f172a;
+}
+
+/* أزرار الاختصار السريعة */
+.home-quick-section {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+}
+.home-section-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+.home-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+@media (min-width: 769px) {
+    .home-quick-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+.home-quick-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 10px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.home-quick-btn:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+}
+.home-quick-btn .quick-icon {
+    font-size: 26px;
+}
+.home-quick-btn.quick-add { border-color: rgba(34, 197, 94, 0.45); }
+.home-quick-btn.quick-orders { border-color: rgba(56, 189, 248, 0.45); }
+.home-quick-btn.quick-store { border-color: rgba(168, 85, 247, 0.45); }
+.home-quick-btn.quick-support { border-color: rgba(37, 211, 102, 0.45); }
+
+/* دعم الوضع الفاتح (Light Mode) */
+body.light-mode .home-kpi-card { background: #f8fafc; border-color: #cbd5e1; }
+body.light-mode .home-kpi-card.kpi-alert-pending { background: #fffbeb; border-color: #f59e0b; }
+body.light-mode .home-kpi-card.kpi-alert-danger { background: #fef2f2; border-color: #ef4444; }
+body.light-mode .kpi-title { color: #475569; }
+body.light-mode .kpi-value { color: #0f172a; }
+body.light-mode .kpi-sub { color: #64748b; }
+body.light-mode .home-alert-warning { background: #fffbeb; color: #92400e; }
+body.light-mode .home-alert-danger { background: #fef2f2; color: #991b1b; }
+body.light-mode .home-quick-section { background: #f8fafc; border-color: #cbd5e1; }
+body.light-mode .home-section-label { color: #0284c7; }
+body.light-mode .home-quick-btn { background: #ffffff; border-color: #cbd5e1; color: #0f172a; } 
     </style>
 </head>
 <body>
@@ -445,11 +613,7 @@ body.light-mode .variant-group-card { background: #ffffff; border-color: #cbd5e1
 </div>
 
 <!-- شريط التنبيه العام لجميع التبويبات -->
-<div id="subWarningBanner" class="hidden" style="background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; border-radius: 10px; 
-
-padding: 10px 16px; margin: 15px 15px 0 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; z-
-
-index: 1000;">
+<div id="subWarningBanner" class="hidden" style="background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5; border-radius: 10px; padding: 10px 16px; margin: 15px 15px 0 15px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; z-index: 1000;">
     <div id="subBannerText" style="font-size: 13px; display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 18px;">🚨</span>
         <span>تنبيه: متبقي <strong><span id="bannerDaysLeft">--</span> أيام</strong> فقط على انتهاء الإشتراك!</span>
@@ -489,16 +653,71 @@ pointer; font-size: 16px; padding: 0 4px; line-height: 1;" title="إغلاق ا�
 
     <!-- تبويب الصفحة الرئيسية لوحة التحكم -->
     <div id="homeTab">
-        <div id="homeDefaultContent" style="background: #0f172a; padding: 20px; border-radius: 12px; border: 1px solid #334155; text-align: center; 
+        <!-- 1. 4 بطاقات إحصائية فورية (KPI Cards) -->
+        <div class="home-kpi-grid">
+            <div id="kpiPendingOrdersCard" class="home-kpi-card clickable" onclick="switchTab('orders')" title="اضغط لفتح تبويب الطلبات">
+                <div class="kpi-header">
+                    <span class="kpi-title">طلبات بانتظار المراجعة</span>
+                    <span class="kpi-icon">⏳</span>
+                </div>
+                <div id="kpiPendingOrdersVal" class="kpi-value">0</div>
+                <div id="kpiPendingOrdersSub" class="kpi-sub">لا توجد طلبات معلقة</div>
+            </div>
 
-margin-bottom: 10px;">
-            <div style="font-size: 36px; margin-bottom: 10px;">⚙️</div>
-            <h3 style="color: #38bdf8; font-size: 16px; margin-bottom: 8px;">مرحباً بك في لوحة التحكم</h3>
-            <p style="color: #cbd5e1; font-size: 14px; margin-bottom: 15px;">يمكنك إدارة منتجاتك، طلباتك، وأقسامك بكل سهولة وأمان.</p>
-            <a id="homeSupportLink" href="https://wa.me/9647803342472" target="_blank" class="btn-support" style="display: inline-block; background: 
+            <div class="home-kpi-card clickable" onclick="switchTab('sales')" title="اضغط لعرض المبيعات">
+                <div class="kpi-header">
+                    <span class="kpi-title">مبيعات اليوم</span>
+                    <span class="kpi-icon">💰</span>
+                </div>
+                <div id="kpiTodaySalesVal" class="kpi-value" style="color: #4ade80;">0 د.ع</div>
+                <div id="kpiTodaySalesSub" class="kpi-sub">0 طلبات مسجلة اليوم</div>
+            </div>
 
-#25d366; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 13px;">💬 مراسلة الدعم</a>
+            <div class="home-kpi-card clickable" onclick="switchTab('list')" title="اضغط لإدارة المنتجات">
+                <div class="kpi-header">
+                    <span class="kpi-title">حالة المنتجات</span>
+                    <span class="kpi-icon">🧴</span>
+                </div>
+                <div id="kpiProductsStatusVal" class="kpi-value" style="color: #38bdf8;">0 معروض</div>
+                <div id="kpiProductsStatusSub" class="kpi-sub">0 نافد الكمية</div>
+            </div>
+
+            <div id="kpiSubscriptionCard" class="home-kpi-card clickable" onclick="switchTab('account')" title="اضغط لعرض حالة الاشتراك">
+                <div class="kpi-header">
+                    <span class="kpi-title">حالة الاشتراك</span>
+                    <span class="kpi-icon">💎</span>
+                </div>
+                <div id="kpiSubStatusVal" class="kpi-value">--</div>
+                <div id="kpiSubStatusSub" class="kpi-sub">تاريخ الانتهاء: --</div>
+            </div>
         </div>
+
+        <!-- 2. شريط تنبيهات الحالة (Status Alerts) - يظهر تلقائياً عند وجود أمر مهم فقط -->
+        <div id="homeStatusAlerts" class="home-alerts-box hidden"></div>
+
+        <!-- 3. أزرار اختصار سريعة (Quick Actions) -->
+        <div class="home-quick-section">
+            <div class="home-section-label">⚡ اختصارات سريعة</div>
+            <div class="home-quick-grid">
+                <button type="button" class="home-quick-btn quick-add" onclick="resetFormToCreate(); switchTab('form');">
+                    <span class="quick-icon">➕</span>
+                    <span class="quick-text">إضافة منتج</span>
+                </button>
+                <button type="button" class="home-quick-btn quick-orders" onclick="switchTab('orders');">
+                    <span class="quick-icon">📦</span>
+                    <span class="quick-text">إدارة الطلبات</span>
+                </button>
+                <a id="homePreviewStoreLink" href="#" target="_blank" onclick="return openStorePreview(event)" class="home-quick-btn quick-store">
+    <span class="quick-icon">🌐</span>
+    <span class="quick-text">معاينة المتجر</span>
+</a>
+                <a id="homeSupportLink" href="https://wa.me/9647803342472" target="_blank" class="home-quick-btn quick-support">
+                    <span class="quick-icon">💬</span>
+                    <span class="quick-text">الدعم الفني</span>
+                </a>
+            </div>
+        </div>
+
         <div id="homeExpiredContent" class="hidden"></div>
     </div>
 
@@ -571,6 +790,21 @@ style="text-align: left; flex: 1;">
                     <small id="whatsAppFormattedHint" style="display: block; color: #94a3b8; font-size: 11px; margin-top: 6px;">يتم تحويل الرقم العراقي (07...) تلقائياً 
 
 إلى الصيغة الدولية (9647...)</small>
+                </div>
+
+                <div class="form-group">
+                    <label>📸 رابط حساب إنستغرام (Instagram):</label>
+                    <input type="text" id="storeInstagramInput" dir="ltr" placeholder="مثال: https://instagram.com/yourstore أو @yourstore" style="text-align: left;">
+                </div>
+
+                <div class="form-group">
+                    <label>📘 رابط صفحة فيسبوك (Facebook):</label>
+                    <input type="text" id="storeFacebookInput" dir="ltr" placeholder="مثال: https://facebook.com/yourstore" style="text-align: left;">
+                </div>
+
+                <div class="form-group">
+                    <label>🎵 رابط حساب تيك توك (TikTok):</label>
+                    <input type="text" id="storeTikTokInput" dir="ltr" placeholder="مثال: https://tiktok.com/@yourstore أو @yourstore" style="text-align: left;">
                 </div>
 
                 <button type="submit" id="saveStoreIdentityBtn" class="btn-submit" style="background:#0284c7; margin-top:10px;">💾 حفظ الإعدادات</button>
@@ -1141,6 +1375,210 @@ function openCustomDialog(options) {
     var chartInstanceProducts = null;
     var isSubscriptionBlocked = false;
 
+    var storeExpiryDate = localStorage.getItem("cached_expiry_date") || "";
+
+    async function loadHomeDashboardData() {
+        // عرض سريع من البيانات المخزنة مؤقتاً إن وجدت
+        try {
+            var cachedOrders = localStorage.getItem("cached_orders");
+            if (cachedOrders && allOrders.length === 0) {
+                var parsedOrders = JSON.parse(cachedOrders);
+                if (Array.isArray(parsedOrders)) allOrders = parsedOrders;
+            }
+            var cachedSales = localStorage.getItem("cached_sales");
+            if (cachedSales && allSales.length === 0) {
+                var parsedSales = JSON.parse(cachedSales);
+                if (Array.isArray(parsedSales)) allSales = parsedSales;
+            }
+        } catch (e) {}
+
+        updateHomeDashboardUI();
+
+        if (isSubscriptionBlocked) return;
+
+        var token = encodeURIComponent(sessionStorage.getItem("admin_session") || "");
+        if (!token) return;
+
+        try {
+            var [ordersRes, salesRes] = await Promise.all([
+                fetch(SHEET_API_URL + "?action=getOrders&token=" + token).catch(function() { return null; }),
+                fetch(SHEET_API_URL + "?action=getSales&token=" + token).catch(function() { return null; })
+            ]);
+
+            if (ordersRes) {
+                var ordersData = await ordersRes.json();
+                if (!checkServerResponse(ordersData)) return;
+                if (Array.isArray(ordersData)) {
+                    allOrders = ordersData;
+                    try { localStorage.setItem("cached_orders", JSON.stringify(allOrders)); } catch (e) {}
+                }
+            }
+
+            if (salesRes) {
+                var salesData = await salesRes.json();
+                if (!checkServerResponse(salesData)) return;
+                if (Array.isArray(salesData)) {
+                    allSales = salesData;
+                    try { localStorage.setItem("cached_sales", JSON.stringify(allSales)); } catch (e) {}
+                }
+            }
+
+            updateHomeDashboardUI();
+        } catch (e) {}
+    }
+
+    function updateHomeDashboardUI() {
+        // 1. بطاقة طلبات بانتظار المراجعة
+        var pendingCount = 0;
+        if (Array.isArray(allOrders)) {
+            pendingCount = allOrders.filter(function(o) {
+                return String(o.status || "الانتظار").trim() === "الانتظار";
+            }).length;
+        }
+        var pendingCard = document.getElementById("kpiPendingOrdersCard");
+        var pendingVal = document.getElementById("kpiPendingOrdersVal");
+        var pendingSub = document.getElementById("kpiPendingOrdersSub");
+
+        if (pendingVal) {
+            pendingVal.innerText = pendingCount;
+            pendingVal.style.color = pendingCount > 0 ? "#fbbf24" : "#4ade80";
+        }
+        if (pendingSub) {
+            pendingSub.innerText = pendingCount > 0 ? "اضغط للمراجعة الآن ⚡" : "لا توجد طلبات معلقة";
+        }
+        if (pendingCard) {
+            if (pendingCount > 0) {
+                pendingCard.classList.add("kpi-alert-pending");
+            } else {
+                pendingCard.classList.remove("kpi-alert-pending");
+            }
+        }
+
+        // 2. بطاقة مبيعات اليوم
+        var now = new Date();
+        var todayRevenue = 0;
+        var todayOrdersCount = 0;
+        if (Array.isArray(allSales)) {
+            allSales.forEach(function(s) {
+                if (!s.date) return;
+                var sDate = new Date(s.date);
+                if (isNaN(sDate.getTime())) return;
+                if (sDate.getFullYear() === now.getFullYear() &&
+                    sDate.getMonth() === now.getMonth() &&
+                    sDate.getDate() === now.getDate()) {
+                    todayRevenue += (Number(s.total) || 0);
+                    todayOrdersCount++;
+                }
+            });
+        }
+        var salesVal = document.getElementById("kpiTodaySalesVal");
+        var salesSub = document.getElementById("kpiTodaySalesSub");
+        if (salesVal) salesVal.innerText = todayRevenue.toLocaleString() + " د.ع";
+        if (salesSub) salesSub.innerText = todayOrdersCount + " طلبات مسجلة اليوم";
+
+        // 3. بطاقة حالة المنتجات
+        var visibleProductsCount = 0;
+        var outOfStockCount = 0;
+        if (Array.isArray(allProducts)) {
+            allProducts.forEach(function(p) {
+                var isHiddenItem = !!(p.hidden || isStoreHidden);
+                if (!isHiddenItem) visibleProductsCount++;
+                var isOut = (p.outOfStock === true || p.outOfStock === "TRUE" || p.outOfStock === "true" || p.outOfStock === 1);
+                if (isOut) outOfStockCount++;
+            });
+        }
+        var prodVal = document.getElementById("kpiProductsStatusVal");
+        var prodSub = document.getElementById("kpiProductsStatusSub");
+        if (prodVal) prodVal.innerText = visibleProductsCount + " معروض";
+        if (prodSub) {
+            prodSub.innerText = outOfStockCount + " نافد الكمية";
+            prodSub.style.color = outOfStockCount > 0 ? "#fbbf24" : "";
+        }
+
+        // 4. بطاقة حالة الاشتراك (من expiryDate)
+        var subCard = document.getElementById("kpiSubscriptionCard");
+        var subVal = document.getElementById("kpiSubStatusVal");
+        var subSub = document.getElementById("kpiSubStatusSub");
+        var subDiffDays = null;
+
+        if (storeExpiryDate) {
+            var expDate = new Date(storeExpiryDate);
+            if (!isNaN(expDate.getTime())) {
+                subDiffDays = Math.ceil((expDate.getTime() - now.getTime()) / (1000 * 3600 * 24));
+            }
+        }
+
+        if (subVal && subSub) {
+            if (isSubscriptionBlocked || (subDiffDays !== null && subDiffDays < 0)) {
+                subVal.innerText = "منتهي ⛔";
+                subVal.style.color = "#ef4444";
+                subSub.innerText = storeExpiryDate ? ("انتهى في: " + storeExpiryDate) : "يرجى تجديد الاشتراك";
+                if (subCard) subCard.classList.add("kpi-alert-danger");
+            } else if (subDiffDays === 0) {
+                subVal.innerText = "ينتهي اليوم ⚠️";
+                subVal.style.color = "#f59e0b";
+                subSub.innerText = "تاريخ الانتهاء: " + storeExpiryDate;
+                if (subCard) subCard.classList.add("kpi-alert-pending");
+            } else if (subDiffDays !== null) {
+                subVal.innerText = "متبقي " + subDiffDays + " يوم";
+                subVal.style.color = subDiffDays <= 5 ? "#f59e0b" : "#4ade80";
+                subSub.innerText = "ينتهي: " + storeExpiryDate;
+                if (subCard) {
+                    subCard.classList.remove("kpi-alert-danger");
+                    if (subDiffDays <= 5) subCard.classList.add("kpi-alert-pending");
+                    else subCard.classList.remove("kpi-alert-pending");
+                }
+            } else {
+                subVal.innerText = "نشط ✅";
+                subVal.style.color = "#4ade80";
+                subSub.innerText = "تاريخ الانتهاء: غير محدد";
+            }
+        }
+
+        // 5. شريط تنبيهات الحالة (يظهر تلقائياً عند وجود أمر مهم فقط)
+        var alertsBox = document.getElementById("homeStatusAlerts");
+        if (!alertsBox) return;
+
+        var alertsHtml = "";
+        var renewHref = (document.getElementById("subCardRenewLink") && document.getElementById("subCardRenewLink").href)
+            ? document.getElementById("subCardRenewLink").href
+            : ("https://wa.me/" + DEFAULT_SUPPORT_WA);
+
+        if (isSubscriptionBlocked || (subDiffDays !== null && subDiffDays < 0)) {
+            alertsHtml += `
+                <div class="home-alert-item home-alert-danger">
+                    <span>⛔ تنبيه مهم: اشتراك المتجر منتهي وبعض الأقسام مقيدة مؤقتاً.</span>
+                    <a href="${renewHref}" target="_blank" class="home-alert-btn">🔄 تجديد الاشتراك</a>
+                </div>
+            `;
+        } else if (subDiffDays !== null && subDiffDays >= 0 && subDiffDays <= 5) {
+            var remText = subDiffDays === 0 ? "ينتهي اليوم" : ("متبقي " + subDiffDays + " أيام فقط");
+            alertsHtml += `
+                <div class="home-alert-item home-alert-warning">
+                    <span>⏳ تنبيه الاشتراك: ${remText} على انتهاء اشتراك المتجر (${storeExpiryDate}).</span>
+                    <a href="${renewHref}" target="_blank" class="home-alert-btn">💬 تجديد الآن</a>
+                </div>
+            `;
+        }
+
+        if (isStoreHidden) {
+            alertsHtml += `
+                <div class="home-alert-item home-alert-warning">
+                    <span>🙈 تنبيه مهم: خيار إخفاء المتجر بالكامل مفعّل حالياً، والمنتجات غير ظاهرة للزبائن.</span>
+                    <button type="button" class="home-alert-btn" onclick="switchTab('list')">👁️ إدارة الظهور</button>
+                </div>
+            `;
+        }
+
+        if (alertsHtml) {
+            alertsBox.innerHTML = alertsHtml;
+            alertsBox.classList.remove("hidden");
+        } else {
+            alertsBox.innerHTML = "";
+            alertsBox.classList.add("hidden");
+        }
+    }
+
     (function initTheme() {
         var savedTheme = localStorage.getItem("theme_preference") || "dark";
         if (savedTheme === "light") {
@@ -1219,6 +1657,27 @@ function openCustomDialog(options) {
     var DEFAULT_SUPPORT_WA = "9647803342472";
     var LOCKED_TABS_ON_EXPIRE = ["form", "list", "sales", "orders"];
 
+    function setStorePreviewUrl(url) {
+    var cleanUrl = String(url || "").trim();
+    var previewStoreEl = document.getElementById("homePreviewStoreLink");
+    if (!previewStoreEl || !cleanUrl) return;
+
+    localStorage.setItem("cached_store_url", cleanUrl);
+    previewStoreEl.href = cleanUrl;
+    previewStoreEl.dataset.ready = "true";
+}
+
+function openStorePreview(event) {
+    var previewStoreEl = document.getElementById("homePreviewStoreLink");
+    var href = previewStoreEl ? previewStoreEl.getAttribute("href") : "";
+    if (!href || href === "#" || previewStoreEl.dataset.ready !== "true") {
+        event.preventDefault();
+        customAlert("⏳ جارٍ تحميل رابط المتجر من الشيت، أو لم يتم تعيين رابط في الشيت بعد.");
+        return false;
+    }
+    return true;
+}
+
     function applySupportAndRenewalLinks(supportWa, renewalLink) {
         var cleanSupport = formatStoreWhatsAppNumber(supportWa) || DEFAULT_SUPPORT_WA;
         var supportHref = "https://wa.me/" + cleanSupport;
@@ -1255,7 +1714,6 @@ function openCustomDialog(options) {
         localStorage.removeItem("cached_products");
         localStorage.removeItem("cached_hide_all_store");
 
-        // قفل التبويبات الأربعة فقط ووضع أيقونة قفل عليها
         var lockedBtnIds = ["tabFormBtn", "tabListBtn", "tabSalesBtn", "tabOrdersBtn"];
         lockedBtnIds.forEach(function(btnId) {
             var btn = document.getElementById(btnId);
@@ -1267,7 +1725,6 @@ function openCustomDialog(options) {
             }
         });
 
-        // تحويل الشريط العلوي إلى شريط تنبيه أحمر ثابت بدون زر إغلاق
         var warningBanner = document.getElementById("subWarningBanner");
         var bannerText = document.getElementById("subBannerText");
         var bannerDismiss = document.getElementById("bannerDismissBtn");
@@ -1287,26 +1744,32 @@ function openCustomDialog(options) {
         if (bannerSupport) bannerSupport.classList.remove("hidden");
         if (bannerRenew) bannerRenew.innerText = "🔄 تجديد الاشتراك";
 
-        // تحديث حالة الاشتراك في بطاقة حسابي
         var subCardTitle = document.getElementById("subCardTitle");
         if (subCardTitle) {
             subCardTitle.innerText = "حالة الاشتراك: منتهي ⏳";
             subCardTitle.style.color = "#ef4444";
         }
 
-        // إذا كان المستخدم واقفاً على أحد التبويبات المقفلة، يتم توجيهه لقسم مفتوح
+        updateHomeDashboardUI();
+
         var role = sessionStorage.getItem("admin_role") || "Manager";
         if (LOCKED_TABS_ON_EXPIRE.indexOf(currentTab) !== -1) {
             switchTab(role === "Preparer" ? "account" : "home");
         }
     }
 
+       var cachedUrl = localStorage.getItem("cached_store_url");
+       if (cachedUrl) setStorePreviewUrl(cachedUrl);
+    
     async function checkInitialSubscriptionServer() {
         try {
             var res = await fetch(SHEET_API_URL + "?action=getSettings");
             var data = await res.json();
             if (data) {
                 applySupportAndRenewalLinks(data.supportWhatsApp, data.renewalLink);
+                if (data.storeUrl) {
+                setStorePreviewUrl(data.storeUrl);
+                }
                 if (data.status === "expired") {
                     lockDashboardTabs(data.message);
                     return true;
@@ -1358,9 +1821,7 @@ function openCustomDialog(options) {
         var role = sessionStorage.getItem("admin_role") || "Manager";
         
         if (role === "Preparer") {
-            var tabsToHide = ["tabHomeBtn", "tabStoreSettingsBtn", "tabFormBtn", "tabSlideshowBtn", "tabListBtn", "tabCategoriesBtn", 
-
-"tabCouponsBtn", "tabSalesBtn", "tabRegionsBtn"];
+            var tabsToHide = ["tabHomeBtn", "tabStoreSettingsBtn", "tabFormBtn", "tabSlideshowBtn", "tabListBtn", "tabCategoriesBtn", "tabCouponsBtn", "tabSalesBtn", "tabRegionsBtn"];
             tabsToHide.forEach(function(id) {
                 var el = document.getElementById(id);
                 if(el) el.style.display = "none";
@@ -1378,6 +1839,9 @@ function openCustomDialog(options) {
             loadStoreIdentityData();
             if (!isExpired) {
                 loadProductsList();
+                loadHomeDashboardData();
+            } else {
+                updateHomeDashboardUI();
             }
         } else {
             if (!isExpired) {
@@ -1470,6 +1934,7 @@ function openCustomDialog(options) {
         if (tabName === 'home') {
             if (homeTab) homeTab.classList.remove("hidden");
             if (tabHomeBtn) tabHomeBtn.classList.add("active");
+            loadHomeDashboardData();
         } else if (tabName === 'storeSettings') {
             if (storeSettingsTab) storeSettingsTab.classList.remove("hidden");
             if (tabStoreSettingsBtn) tabStoreSettingsBtn.classList.add("active");
@@ -1715,6 +2180,20 @@ function dismissWarningBanner() {
         window.open("https://wa.me/" + formatted, "_blank");
     }
     
+    function normalizeSocialInputUrl(raw, platform) {
+        var val = String(raw || "").trim();
+        if (!val) return "";
+        if (val.indexOf("http://") === 0 || val.indexOf("https://") === 0) return val;
+        if (val.indexOf("www.") === 0 || val.indexOf(".com") !== -1 || val.indexOf(".me") !== -1 || val.indexOf(".tv") !== -1) {
+            return "https://" + val;
+        }
+        var cleanUser = val.replace(/^@/, "");
+        if (platform === "instagram") return "https://instagram.com/" + cleanUser;
+        if (platform === "facebook") return "https://facebook.com/" + cleanUser;
+        if (platform === "tiktok") return "https://tiktok.com/@" + cleanUser;
+        return val;
+    }
+
     async function loadStoreIdentityData() {
         try {
             var res = await fetch(SHEET_API_URL + "?action=getSettings");
@@ -1775,7 +2254,7 @@ function dismissWarningBanner() {
                     }
                 }
 
-                // --- 2. تعبئة بقية بيانات هوية المتجر والبانر الترويجي ورقم الواتساب ---
+                // --- 2. تعبئة بقية بيانات هوية المتجر والبانر الترويجي وروابط التواصل ---
                 currentStoreIdentity.mode = data.headerMode || "text";
                 currentStoreIdentity.title = data.storeTitle || "متجر كوزمتك";
                 currentStoreIdentity.subtitle = data.storeSubtitle || "أفضل المنتجات الأصلية والعالمية";
@@ -1783,6 +2262,9 @@ function dismissWarningBanner() {
                 currentStoreIdentity.promoBannerUrl = data.promoBanner || "";
                 currentStoreIdentity.promoBannerCategory = data.promoBannerCategory || "";
                 currentStoreIdentity.whatsapp = data.storeWhatsApp || "";
+                currentStoreIdentity.instagram = data.storeInstagram || "";
+                currentStoreIdentity.facebook = data.storeFacebook || "";
+                currentStoreIdentity.tiktok = data.storeTikTok || "";
 
                 if (document.getElementById("headerModeSelect")) document.getElementById("headerModeSelect").value = currentStoreIdentity.mode;
                 if (document.getElementById("storeTitleInput")) document.getElementById("storeTitleInput").value = currentStoreIdentity.title;
@@ -1791,6 +2273,9 @@ function dismissWarningBanner() {
                     document.getElementById("storeWhatsAppInput").value = currentStoreIdentity.whatsapp;
                     updateWhatsAppPreviewHint();
                 }
+                if (document.getElementById("storeInstagramInput")) document.getElementById("storeInstagramInput").value = currentStoreIdentity.instagram;
+                if (document.getElementById("storeFacebookInput")) document.getElementById("storeFacebookInput").value = currentStoreIdentity.facebook;
+                if (document.getElementById("storeTikTokInput")) document.getElementById("storeTikTokInput").value = currentStoreIdentity.tiktok;
 
                 toggleHeaderModeFields();
                 loadPromoBannerCategoryOptions(currentStoreIdentity.promoBannerCategory);
@@ -1812,6 +2297,23 @@ function dismissWarningBanner() {
                     if (document.getElementById("promoBannerPrev")) document.getElementById("promoBannerPrev").style.display = "none";
                     if (document.getElementById("removePromoBtn")) document.getElementById("removePromoBtn").style.display = "none";
                 }
+
+                if (data.storeUrl) {
+                    setStorePreviewUrl(data.storeUrl);
+                }
+
+                if (data.hideAllStore !== undefined) {
+                    isStoreHidden = !!data.hideAllStore;
+                    localStorage.setItem("cached_hide_all_store", isStoreHidden ? "true" : "false");
+                    updateStoreStatusUI();
+                }
+
+                if (data.expiryDate) {
+                    storeExpiryDate = data.expiryDate;
+                    localStorage.setItem("cached_expiry_date", storeExpiryDate);
+                }
+
+                updateHomeDashboardUI();
             }
         } catch(e) {}
     }
@@ -1876,6 +2378,18 @@ function dismissWarningBanner() {
             updateWhatsAppPreviewHint();
         }
 
+        var igInput = document.getElementById("storeInstagramInput");
+        var fbInput = document.getElementById("storeFacebookInput");
+        var ttInput = document.getElementById("storeTikTokInput");
+
+        var formattedIg = igInput ? normalizeSocialInputUrl(igInput.value, "instagram") : "";
+        var formattedFb = fbInput ? normalizeSocialInputUrl(fbInput.value, "facebook") : "";
+        var formattedTt = ttInput ? normalizeSocialInputUrl(ttInput.value, "tiktok") : "";
+
+        if (igInput) igInput.value = formattedIg;
+        if (fbInput) fbInput.value = formattedFb;
+        if (ttInput) ttInput.value = formattedTt;
+
         statusMsg.className = "status-msg status-loading";
         statusMsg.style.display = "block";
         statusMsg.innerText = "جارِ حفظ الإعدادات...";
@@ -1897,13 +2411,19 @@ function dismissWarningBanner() {
                     storeLogo: currentStoreIdentity.logoUrl,
                     promoBanner: currentStoreIdentity.promoBannerUrl,
                     promoBannerCategory: promoCategory,
-                    storeWhatsApp: formattedWa
+                    storeWhatsApp: formattedWa,
+                    storeInstagram: formattedIg,
+                    storeFacebook: formattedFb,
+                    storeTikTok: formattedTt
                 })
             });
             var data = await res.json();
             if (!checkServerResponse(data)) return;
             if (data && data.status === "success") {
                 currentStoreIdentity.whatsapp = formattedWa;
+                currentStoreIdentity.instagram = formattedIg;
+                currentStoreIdentity.facebook = formattedFb;
+                currentStoreIdentity.tiktok = formattedTt;
                 statusMsg.className = "status-msg status-success";
                 statusMsg.innerText = "✅ تم حفظ الإعدادات بنجاح";
                 setTimeout(() => statusMsg.style.display = "none", 3000);
@@ -2136,6 +2656,7 @@ right:auto;` : `display:none; max-height:80px; margin-top:6px; border-radius:6px
             if (!checkServerResponse(data)) return;
             allOrders = Array.isArray(data) ? data : [];
             renderOrders();
+            updateHomeDashboardUI();
         } catch(err) {
             container.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">فشل في جلب الطلبات</p>';
         }
@@ -2250,44 +2771,52 @@ right:auto;` : `display:none; max-height:80px; margin-top:6px; border-radius:6px
         
         filtered.forEach(function(o) {
             var currentStatus = String(o.status || 'الانتظار').trim();
+            var safeInvoice = escapeAdminAttr(o.invoiceNo);
+            var safeStatus = escapeAdminAttr(currentStatus);
+            var safeName = escapeAdminAttr(o.name);
+            var safePhone = escapeAdminAttr(o.phone);
+            var safeAddress = escapeAdminAttr(o.address);
+            var safeDiscount = escapeAdminAttr(o.discount || '0%');
+            var safeDate = escapeAdminAttr(o.date);
+
             var statusColor = "#f59e0b";
             var actionButtonsHtml = "";
 
             if (currentStatus === "تم التجهيز") {
                 statusColor = "#38bdf8";
-                actionButtonsHtml += `<button class="btn-action" style="background:#22c55e; color:#fff;" onclick="updateOrderStatus('${o.invoiceNo}', 'تم التسليم')">✅ تم التسليم</button>`;
+                actionButtonsHtml += `<button class="btn-action" style="background:#22c55e; color:#fff;" onclick="updateOrderStatus('${safeInvoice}', 'تم التسليم')">✅ تم التسليم</button>`;
                 if (role !== "Preparer") {
-                    actionButtonsHtml += `<button class="btn-action" style="background:#475569; color:#fff;" onclick="updateOrderStatus('${o.invoiceNo}', 'الانتظار')">↩️ تراجع</button>`;
+                    actionButtonsHtml += `<button class="btn-action" style="background:#475569; color:#fff;" onclick="updateOrderStatus('${safeInvoice}', 'الانتظار')">↩️ تراجع</button>`;
                 }
             } else if (currentStatus === "تم التسليم") {
                 statusColor = "#22c55e";
                 actionButtonsHtml += `<span style="background:rgba(34,197,94,0.15); color:#4ade80; border:1px solid #22c55e; padding:5px 10px; border-radius:6px; font-size:12px; font-weight:bold;">✔️ مكتمل</span>`;
                 if (role !== "Preparer") {
-                    actionButtonsHtml += `<button class="btn-action" style="background:#475569; color:#fff;" onclick="updateOrderStatus('${o.invoiceNo}', 'تم التجهيز')">↩️ تراجع</button>`;
+                    actionButtonsHtml += `<button class="btn-action" style="background:#475569; color:#fff;" onclick="updateOrderStatus('${safeInvoice}', 'تم التجهيز')">↩️ تراجع</button>`;
                 }
             } else {
                 statusColor = "#f59e0b";
-                actionButtonsHtml += `<button class="btn-action" style="background:#38bdf8; color:#0f172a;" onclick="updateOrderStatus('${o.invoiceNo}', 'تم التجهيز')">🛠️ تم التجهيز</button>`;
+                actionButtonsHtml += `<button class="btn-action" style="background:#38bdf8; color:#0f172a;" onclick="updateOrderStatus('${safeInvoice}', 'تم التجهيز')">🛠️ تم التجهيز</button>`;
             }
 
             if (role !== "Preparer") {
-                actionButtonsHtml += `<button class="btn-action btn-delete" onclick="deleteOrderAdmin('${o.invoiceNo}')">🗑️ حذف</button>`;
+                actionButtonsHtml += `<button class="btn-action btn-delete" onclick="deleteOrderAdmin('${safeInvoice}')">🗑️ حذف</button>`;
             }
 
             html += `
                 <div style="background:#0f172a; border:1px solid #334155; padding:15px; border-radius:10px; margin-bottom:12px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #334155; padding-bottom:8px; margin-bottom:10px;">
-                        <span style="font-weight:bold; color:#38bdf8; font-size:14px; font-family:monospace;">🧾 رقم الفاتورة: ${o.invoiceNo}</span>
-                        <span style="background:${statusColor}; color:#fff; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:bold;">${currentStatus}</span>
+                        <span style="font-weight:bold; color:#38bdf8; font-size:14px; font-family:monospace;">🧾 رقم الفاتورة: ${safeInvoice}</span>
+                        <span style="background:${statusColor}; color:#fff; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:bold;">${safeStatus}</span>
                     </div>
                     <div style="font-size:13px; color:#cbd5e1; line-height:1.6; margin-bottom:12px;">
-                        👤 <strong>الاسم:</strong> ${o.name}<br>
-                        📞 <strong>الهاتف:</strong> ${o.phone}<br>
-                        📍 <strong>العنوان:</strong> ${o.address}<br>
+                        👤 <strong>الاسم:</strong> ${safeName}<br>
+                        📞 <strong>الهاتف:</strong> ${safePhone}<br>
+                        📍 <strong>العنوان:</strong> ${safeAddress}<br>
                         🛒 <strong>المنتجات:</strong> ${renderOrderItemsHtml(o.items)}
-                        🏷️ <strong>الخصم:</strong> ${o.discount || '0%'}<br>
+                        🏷️ <strong>الخصم:</strong> ${safeDiscount}<br>
                         💰 <strong>الإجمالي:</strong> <span style="color:#4ade80; font-weight:bold;">${Number(o.total).toLocaleString()} د.ع</span><br>
-                        📅 <strong>التاريخ:</strong> ${o.date}
+                        📅 <strong>التاريخ:</strong> ${safeDate}
                     </div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; border-top:1px solid #334155; padding-top:10px;">
                         ${actionButtonsHtml}
@@ -2297,7 +2826,7 @@ right:auto;` : `display:none; max-height:80px; margin-top:6px; border-radius:6px
         });
         container.innerHTML = html;
     }
-
+    
     async function updateOrderStatus(invoiceNo, newStatus) {
         var statusMsg = document.getElementById('productStatus');
         statusMsg.className = "status-msg status-loading";
@@ -2367,6 +2896,7 @@ newStatus })
             if (!checkServerResponse(data)) return;
             allSales = Array.isArray(data) ? data : [];
             renderSalesList();
+            updateHomeDashboardUI();
         } catch(err) {
             container.innerHTML = '<p style="text-align:center; color:#ef4444; padding:20px;">فشل في جلب المبيعات</p>';
         }
@@ -2541,11 +3071,11 @@ newStatus })
             }
 
             html += '<tr style="border-bottom:1px solid #334155; background:#0f172a;">' +
-                '<td style="padding:12px; border:1px solid #334155; color:#38bdf8; white-space:nowrap; font-weight:bold;">' + dateOnlyStr + '</td>' +
-                '<td style="padding:12px; border:1px solid #334155; white-space:nowrap; font-weight:bold;">' + s.name + '</td>' +
-                '<td style="padding:10px; border:1px solid #334155;">' + s.phone + '</td>' +
-                '<td style="padding:10px; border:1px solid #334155; min-width:350px;">' + s.items + '</td>' +
-                '<td style="padding:10px; border:1px solid #334155;">' + (s.discount || '0%') + '</td>' +
+                '<td style="padding:12px; border:1px solid #334155; color:#38bdf8; white-space:nowrap; font-weight:bold;">' + escapeAdminAttr(dateOnlyStr) + '</td>' +
+                '<td style="padding:12px; border:1px solid #334155; white-space:nowrap; font-weight:bold;">' + escapeAdminAttr(s.name) + '</td>' +
+                '<td style="padding:10px; border:1px solid #334155;">' + escapeAdminAttr(s.phone) + '</td>' +
+                '<td style="padding:10px; border:1px solid #334155; min-width:350px;">' + escapeAdminAttr(s.items) + '</td>' +
+                '<td style="padding:10px; border:1px solid #334155;">' + escapeAdminAttr(s.discount || '0%') + '</td>' +
                 '<td style="padding:10px; border:1px solid #334155; color:#4ade80; font-weight:bold;">' + Number(s.total).toLocaleString() + ' د.ع</td>' +
                 '</tr>';
         });
@@ -2898,6 +3428,7 @@ display:flex; justify-content:space-between; align-items:center;">
                 if (Array.isArray(allProducts)) {
                     loadBrandDropdown();
                     filterProducts();
+                    updateHomeDashboardUI();
                 }
             } catch (e) {}
         } else {
@@ -2916,6 +3447,7 @@ display:flex; justify-content:space-between; align-items:center;">
                 localStorage.setItem("cached_products", JSON.stringify(allProducts));
                 loadBrandDropdown();
                 filterProducts();
+                updateHomeDashboardUI();
             }
         } catch (err) {
             if (!cachedProducts) {
@@ -2923,7 +3455,6 @@ display:flex; justify-content:space-between; align-items:center;">
             }
         }
     }
-
     async function fetchStoreStatus() {
         var cachedStatus = localStorage.getItem("cached_hide_all_store");
         if (cachedStatus !== null) {
@@ -2995,6 +3526,8 @@ display:flex; justify-content:space-between; align-items:center;">
                     filterProducts();
                 }
 
+                updateHomeDashboardUI();
+
                 statusMsg.className = "status-msg status-success";
                 statusMsg.innerText = newStatus 
                     ? "✅ تم إخفاء جميع المنتجات من المتجر" 
@@ -3028,12 +3561,13 @@ display:flex; justify-content:space-between; align-items:center;">
     var productVariantCombinations = [];
 
     function escapeAdminAttr(str) {
-        return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/"/g, "&quot;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-    }
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+}
 
     function addVariantGroup() {
         productVariantGroups.push({
